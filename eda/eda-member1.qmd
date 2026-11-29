@@ -1,5 +1,188 @@
 ---
-title: "Member 1 First Name & Last Name Initial"
+title: Lionel Liu EDA milestone 4
 ---
 
-Your exploratory data analysis of the team datasets go here.
+。
+Milestone 4: EDA
+1. Import the Data
+
+```{r}
+library(tidyverse)
+flourishing <- read_csv("../data/raw/flourishingStateYear.csv")
+```
+
+
+
+2. Basic data exploration
+2.1 Data Structure
+
+```{r}
+dim(flourishing)
+head(flourishing)
+```
+```{r}
+glimpse(flourishing)
+summary(flourishing)
+```
+
+The dataset includes 50,938 observations and nine variables, covering the years from 2010 to 2023. The main quantitative variable, stat, ranges from -1 to 1, with a mean of 0.5490 and a median of 0.6127.the mean number of tweets is much higher than the median, suggesting that the distribution of tweet counts may be right-skewed. There are 1,983 missing values in stat and 3,542 missing values in stat_se.
+
+
+
+2.2 Explore the Variables
+```{r}
+flourishing |>
+  count(variable, sort = TRUE)
+```
+
+
+```{r}
+flourishing |>
+  count(year)
+```
+
+
+
+3. First Iteration: Data Cleaning and Distribution
+3.1 Select Relevant Variables
+```{r}
+wellbeing <- flourishing |>
+  filter(variable %in% c("happiness", "loneliness"))
+head(wellbeing)
+
+```
+
+
+3.2 Clean the Data
+```{r}
+wellbeing_clean <- wellbeing |>
+  filter(
+    !is.na(stat),
+    !is.na(FIPS)
+  )
+
+dim(wellbeing_clean)
+summary(wellbeing_clean)
+```
+
+
+
+
+3.3 Numerical Summary
+```{r}
+wellbeing_clean |>
+  group_by(variable) |>
+  summarise(
+    mean = mean(stat),
+    median = median(stat),
+    sd = sd(stat),
+    min = min(stat),
+    max = max(stat)
+  )
+```
+
+
+
+
+Visualization 1: Distribution of Happiness and Loneliness
+
+```{r}
+#| fig-cap: "Distribution of happiness and loneliness expression scores across state-year observations."
+#| fig-alt: "Two boxplots comparing happiness and loneliness expression scores."
+
+wellbeing_clean |>
+  ggplot(aes(
+    x = variable,
+    y = stat,
+    fill = variable
+  )) +
+  geom_boxplot() +
+  labs(
+    title = "Distribution of Happiness and Loneliness",
+    x = "Indicator",
+    y = "Expression Score",
+    fill = "Indicator"
+  ) +
+  theme_minimal()
+```
+
+
+
+
+
+Visualization 2: Happiness and Loneliness Over Time
+```{r}
+annual_wellbeing <- wellbeing_clean |>
+  group_by(year, variable) |>
+  summarise(
+    mean_stat = mean(stat),
+    .groups = "drop"
+  )
+#| fig-cap: "Annual mean happiness and loneliness expression scores."
+#| fig-alt: "A line graph comparing annual average happiness and loneliness expression scores over time."
+
+annual_wellbeing |>
+  ggplot(aes(
+    x = year,
+    y = mean_stat,
+    color = variable
+  )) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Happiness and Loneliness Over Time",
+    x = "Year",
+    y = "Mean Expression Score",
+    color = "Indicator"
+  ) +
+  theme_minimal()
+```
+
+Reshape the Data for only loneliness and happiness
+
+```{r}
+wellbeing_wide <- wellbeing_clean |>
+  select(FIPS, year, variable, stat) |>
+  pivot_wider(
+    names_from = variable,
+    values_from = stat
+  ) |>
+  filter(
+    !is.na(happiness),
+    !is.na(loneliness)
+  )
+
+head(wellbeing_wide)
+```
+
+
+
+
+
+Visualization 3: Happiness vs. Loneliness
+```{r}
+#| fig-cap: "Distribution of valid tweet counts for happiness and loneliness."
+#| fig-alt: "Two histograms showing the number of valid tweets for happiness and loneliness."
+
+wellbeing_clean |>
+  ggplot(aes(x = validtweets, fill = variable)) +
+  geom_histogram(bins = 30) +
+  facet_wrap(~variable) +
+  labs(
+    title = "Distribution of Valid Tweet Counts",
+    x = "Number of Valid Tweets",
+    y = "Count",
+    fill = "Indicator"
+  ) +
+  theme_minimal()
+```
+
+4. Summary
+From the boxplots, I found that happiness and loneliness have very similar median scores, both around 0.15. However, loneliness has a larger quartile range than happiness. Both indicators also have several outliers, with happiness having more visible positive outliers and loneliness having more visible negative outliers.
+
+The line graph shows that happiness and loneliness often move in opposite directions over time. The most interesting finding is that happiness increased sharply in 2016 and 2017, while loneliness decreased significantly during the same period. After 2017, both scores returned closer to their previous levels. This makes me wonder what happened during those two years and whether these changes were related to social events or the way the data was collected.
+
+From the histograms, I found that both happiness and loneliness have right-skewed distributions of valid tweet counts. Most observations have relatively small numbers of valid tweets, while a few observations have extremely large numbers. Happiness has a wider distribution of tweet counts than loneliness.However, this graph does not tell me whether the number of valid tweets affects happiness and loneliness scores. It also does not show which states or years have the largest numbers of valid tweets.
+
+
+
