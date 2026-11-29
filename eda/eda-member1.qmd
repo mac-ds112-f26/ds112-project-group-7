@@ -138,12 +138,7 @@ annual_wellbeing |>
   theme_minimal()
 ```
 
-
-
-
-
-
-Reshape the Data
+Reshape the Data for only loneliness and happiness
 
 ```{r}
 wellbeing_wide <- wellbeing_clean |>
@@ -166,23 +161,20 @@ head(wellbeing_wide)
 
 Visualization 3: Happiness vs. Loneliness
 ```{r}
-#| fig-cap: "Relationship between happiness and loneliness expression scores across state-year observations."
-#| fig-alt: "A scatterplot showing loneliness expression scores on the horizontal axis and happiness expression scores on the vertical axis."
+#| fig-cap: "Distribution of valid tweet counts for happiness and loneliness."
+#| fig-alt: "Two histograms showing the number of valid tweets for happiness and loneliness."
 
-wellbeing_wide |>
-  ggplot(aes(
-    x = loneliness,
-    y = happiness
-  )) +
-  geom_point(alpha = 0.5) +
-  geom_smooth(method = "lm", se = FALSE) +
+wellbeing_clean |>
+  ggplot(aes(x = validtweets, fill = variable)) +
+  geom_histogram(bins = 30) +
+  facet_wrap(~variable) +
   labs(
-    title = "Relationship Between Happiness and Loneliness",
-    x = "Loneliness Expression Score",
-    y = "Happiness Expression Score"
+    title = "Distribution of Valid Tweet Counts",
+    x = "Number of Valid Tweets",
+    y = "Count",
+    fill = "Indicator"
   ) +
   theme_minimal()
-
 ```
 
 4. Summary
@@ -190,7 +182,7 @@ From the boxplots, I found that happiness and loneliness have very similar media
 
 The line graph shows that happiness and loneliness often move in opposite directions over time. The most interesting finding is that happiness increased sharply in 2016 and 2017, while loneliness decreased significantly during the same period. After 2017, both scores returned closer to their previous levels. This makes me wonder what happened during those two years and whether these changes were related to social events or the way the data was collected.
 
-The scatterplot shows a clear negative relationship between happiness and loneliness expression scores. I also noticed two main clusters of observations, which might be related to the unusual scores in 2016 and 2017. However, the negative relationship does not necessarily mean that one indicator causes changes in the other.
+From the histograms, I found that both happiness and loneliness have right-skewed distributions of valid tweet counts. Most observations have relatively small numbers of valid tweets, while a few observations have extremely large numbers. Happiness has a wider distribution of tweet counts than loneliness.However, this graph does not tell me whether the number of valid tweets affects happiness and loneliness scores. It also does not show which states or years have the largest numbers of valid tweets.
 
 
 
