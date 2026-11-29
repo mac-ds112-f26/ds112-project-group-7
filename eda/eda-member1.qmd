@@ -185,7 +185,12 @@ wellbeing_wide |>
 
 ```
 
+4. Summary
+From the boxplots, I found that happiness and loneliness have very similar median scores, both around 0.15. However, loneliness has a larger quartile range than happiness. Both indicators also have several outliers, with happiness having more visible positive outliers and loneliness having more visible negative outliers.
 
+The line graph shows that happiness and loneliness often move in opposite directions over time. The most interesting finding is that happiness increased sharply in 2016 and 2017, while loneliness decreased significantly during the same period. After 2017, both scores returned closer to their previous levels. This makes me wonder what happened during those two years and whether these changes were related to social events or the way the data was collected.
+
+The scatterplot shows a clear negative relationship between happiness and loneliness expression scores. I also noticed two main clusters of observations, which might be related to the unusual scores in 2016 and 2017. However, the negative relationship does not necessarily mean that one indicator causes changes in the other.
 
 
 
