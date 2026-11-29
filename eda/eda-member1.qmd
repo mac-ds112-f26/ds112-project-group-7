@@ -1,5 +1,191 @@
 ---
-title: "Member 1 First Name & Last Name Initial"
+title: Lionel Liu EDA milestone 4
 ---
 
-Your exploratory data analysis of the team datasets go here.
+。
+Milestone 4: EDA
+1. Import the Data
+
+```{r}
+library(tidyverse)
+flourishing <- read_csv("../data/raw/flourishingStateYear.csv")
+```
+
+
+
+2. Basic data exploration
+2.1 Data Structure
+
+```{r}
+dim(flourishing)
+head(flourishing)
+```
+```{r}
+glimpse(flourishing)
+summary(flourishing)
+```
+
+The dataset includes 50,938 observations and nine variables, covering the years from 2010 to 2023. The main quantitative variable, stat, ranges from -1 to 1, with a mean of 0.5490 and a median of 0.6127.the mean number of tweets is much higher than the median, suggesting that the distribution of tweet counts may be right-skewed. There are 1,983 missing values in stat and 3,542 missing values in stat_se.
+
+
+
+2.2 Explore the Variables
+```{r}
+flourishing |>
+  count(variable, sort = TRUE)
+```
+
+
+```{r}
+flourishing |>
+  count(year)
+```
+
+
+
+3. First Iteration: Data Cleaning and Distribution
+3.1 Select Relevant Variables
+```{r}
+wellbeing <- flourishing |>
+  filter(variable %in% c("happiness", "loneliness"))
+head(wellbeing)
+
+```
+
+
+3.2 Clean the Data
+```{r}
+wellbeing_clean <- wellbeing |>
+  filter(
+    !is.na(stat),
+    !is.na(FIPS)
+  )
+
+dim(wellbeing_clean)
+summary(wellbeing_clean)
+```
+
+
+
+
+3.3 Numerical Summary
+```{r}
+wellbeing_clean |>
+  group_by(variable) |>
+  summarise(
+    mean = mean(stat),
+    median = median(stat),
+    sd = sd(stat),
+    min = min(stat),
+    max = max(stat)
+  )
+```
+
+
+
+
+Visualization 1: Distribution of Happiness and Loneliness
+
+```{r}
+#| fig-cap: "Distribution of happiness and loneliness expression scores across state-year observations."
+#| fig-alt: "Two boxplots comparing happiness and loneliness expression scores."
+
+wellbeing_clean |>
+  ggplot(aes(
+    x = variable,
+    y = stat,
+    fill = variable
+  )) +
+  geom_boxplot() +
+  labs(
+    title = "Distribution of Happiness and Loneliness",
+    x = "Indicator",
+    y = "Expression Score",
+    fill = "Indicator"
+  ) +
+  theme_minimal()
+```
+
+
+
+
+
+Visualization 2: Happiness and Loneliness Over Time
+```{r}
+annual_wellbeing <- wellbeing_clean |>
+  group_by(year, variable) |>
+  summarise(
+    mean_stat = mean(stat),
+    .groups = "drop"
+  )
+#| fig-cap: "Annual mean happiness and loneliness expression scores."
+#| fig-alt: "A line graph comparing annual average happiness and loneliness expression scores over time."
+
+annual_wellbeing |>
+  ggplot(aes(
+    x = year,
+    y = mean_stat,
+    color = variable
+  )) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Happiness and Loneliness Over Time",
+    x = "Year",
+    y = "Mean Expression Score",
+    color = "Indicator"
+  ) +
+  theme_minimal()
+```
+
+
+
+
+
+
+Reshape the Data
+
+```{r}
+wellbeing_wide <- wellbeing_clean |>
+  select(FIPS, year, variable, stat) |>
+  pivot_wider(
+    names_from = variable,
+    values_from = stat
+  ) |>
+  filter(
+    !is.na(happiness),
+    !is.na(loneliness)
+  )
+
+head(wellbeing_wide)
+```
+
+
+
+
+
+Visualization 3: Happiness vs. Loneliness
+```{r}
+#| fig-cap: "Relationship between happiness and loneliness expression scores across state-year observations."
+#| fig-alt: "A scatterplot showing loneliness expression scores on the horizontal axis and happiness expression scores on the vertical axis."
+
+wellbeing_wide |>
+  ggplot(aes(
+    x = loneliness,
+    y = happiness
+  )) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Relationship Between Happiness and Loneliness",
+    x = "Loneliness Expression Score",
+    y = "Happiness Expression Score"
+  ) +
+  theme_minimal()
+
+```
+
+
+
+
+
