@@ -48,9 +48,8 @@ flourishing |>
 **3.1 Select Relevant Variables**
 ```{r}
 wellbeing <- flourishing |>
-  filter(variable %in% c("happiness", "loneliness"))
+  filter(variable %in% c("finworry", "jobsat"))
 head(wellbeing)
-
 ```
 
 
@@ -85,11 +84,10 @@ wellbeing_clean |>
 
 
 
-## Visualization 1: Distribution of Happiness and Loneliness
-
+## Visualization 1: Distribution of Financial Worry and Job Satisfaction
 ```{r}
-#| fig-cap: "Distribution of happiness and loneliness expression scores across state-year observations."
-#| fig-alt: "Two boxplots comparing happiness and loneliness expression scores."
+#| fig-cap: "Distribution of financial worry and job satisfaction scores across U.S. states."
+#| fig-alt: "Two boxplots comparing financial worry and job satisfaction scores."
 
 wellbeing_clean |>
   ggplot(aes(
@@ -99,9 +97,9 @@ wellbeing_clean |>
   )) +
   geom_boxplot() +
   labs(
-    title = "Distribution of Happiness and Loneliness",
+    title = "Distribution of Financial Worry and Job Satisfaction",
     x = "Indicator",
-    y = "Expression Score",
+    y = "Score",
     fill = "Indicator"
   ) +
   theme_minimal()
@@ -113,15 +111,15 @@ wellbeing_clean |>
 
 ## Visualization 2: Happiness and Loneliness Over Time
 ```{r}
+#| fig-cap: "Annual mean financial worry and job satisfaction scores from 2010 to 2023."
+#| fig-alt: "A line graph comparing annual average financial worry and job satisfaction scores over time."
+
 annual_wellbeing <- wellbeing_clean |>
   group_by(year, variable) |>
   summarise(
     mean_stat = mean(stat),
     .groups = "drop"
   )
-#| fig-cap: "Annual mean happiness and loneliness expression scores."
-#| fig-alt: "A line graph comparing annual average happiness and loneliness expression scores over time."
-
 annual_wellbeing |>
   ggplot(aes(
     x = year,
@@ -131,16 +129,15 @@ annual_wellbeing |>
   geom_line() +
   geom_point() +
   labs(
-    title = "Happiness and Loneliness Over Time",
+    title = "Financial Worry and Job Satisfaction Over Time",
     x = "Year",
-    y = "Mean Expression Score",
+    y = "Mean Score",
     color = "Indicator"
   ) +
   theme_minimal()
 ```
 
-## reshape the Data for only loneliness and happiness
-
+**reshaping the Data for only loneliness and happiness**
 ```{r}
 wellbeing_wide <- wellbeing_clean |>
   select(FIPS, year, variable, stat) |>
@@ -149,10 +146,9 @@ wellbeing_wide <- wellbeing_clean |>
     values_from = stat
   ) |>
   filter(
-    !is.na(happiness),
-    !is.na(loneliness)
+    !is.na(finworry),
+    !is.na(jobsat)
   )
-
 head(wellbeing_wide)
 ```
 
@@ -162,11 +158,13 @@ head(wellbeing_wide)
 
 ## Visualization 3: Happiness vs. Loneliness (valid tweet counts)
 ```{r}
-#| fig-cap: "Distribution of valid tweet counts for happiness and loneliness."
-#| fig-alt: "Two histograms showing the number of valid tweets for happiness and loneliness."
-
+#| fig-cap: "Distribution of valid tweet counts for financial worry and job satisfaction."
+#| fig-alt: "Two histograms comparing the number of valid tweets for financial worry and job satisfaction."
 wellbeing_clean |>
-  ggplot(aes(x = validtweets, fill = variable)) +
+  ggplot(aes(
+    x = validtweets,
+    fill = variable
+  )) +
   geom_histogram(bins = 30) +
   facet_wrap(~variable) +
   labs(
@@ -177,6 +175,138 @@ wellbeing_clean |>
   ) +
   theme_minimal()
 ```
+
+## visualization 5
+**reshaping data**
+```{r}
+economic_wellbeing <- flourishing |>
+  filter(variable %in% c(
+    "happiness",
+    "loneliness",
+    "finworry",
+    "jobsat"
+  )) |>
+  filter(
+    !is.na(stat),
+    !is.na(FIPS)
+  )
+economic_wellbeing_wide <- economic_wellbeing |>
+  select(FIPS, year, variable, stat) |>
+  pivot_wider(
+    names_from = variable,
+    values_from = stat
+  )
+head(economic_wellbeing_wide)
+```
+**Graph**
+```{r}
+#| fig-cap: "Relationship between financial worry and happiness across U.S. states and years."
+#| fig-alt: "A scatterplot showing financial worry scores on the x-axis and happiness scores on the y-axis."
+economic_wellbeing_wide |>
+  filter(
+    !is.na(finworry),
+    !is.na(happiness)
+  ) |>
+  ggplot(aes(
+    x = finworry,
+    y = happiness
+  )) +
+  geom_point(alpha = 0.5) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Financial Worry and Happiness",
+    x = "Financial Worry Score",
+    y = "Happiness Score"
+  ) +
+  theme_minimal()
+
+
+```
+
+## visualization 6
+```{r}
+#| fig-cap: "Annual average proportions of tweets related to political, economic, and social topics from 2010 to 2023."
+#| fig-alt: "A faceted line graph comparing changes in the proportion of tweets related to political, economic, and social topics."
+flourishing |>
+  filter(variable %in% c(
+    "happiness",
+    "loneliness",
+    "finworry",
+    "jobsat",
+    "govapprove",
+    "polvoice"
+  )) |>
+  filter(!is.na(salience)) |>
+  mutate(category = case_when(
+    variable %in% c("happiness", "loneliness") ~ "Social",
+    variable %in% c("finworry", "jobsat") ~ "Economic",
+    variable %in% c("govapprove", "polvoice") ~ "Political"
+  )) |>
+  group_by(year, variable, category) |>
+  summarise(
+    mean_salience = mean(salience),
+    .groups = "drop"
+  ) |>
+  ggplot(aes(
+    x = year,
+    y = mean_salience,
+    color = variable
+  )) +
+  geom_line() +
+  geom_point() +
+  facet_wrap(~category) +
+  labs(
+    title = "Political, Economic, and Social Topics Over Time",
+    x = "Year",
+    y = "Mean Proportion of Tweets",
+    color = "Topic"
+  ) +
+  theme_minimal()
+```
+## visualization 7
+```{r}
+#| fig-cap: "Average financial worry scores across the contiguous United States from 2010 to 2023."
+#| fig-alt: "A choropleth map showing differences in financial worry scores across states."
+state_codes <- tibble(
+  FIPS = c(1, 2, 4, 5, 6, 8, 9, 10, 12, 13,
+           15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+           25, 26, 27, 28, 29, 30, 31, 32, 33, 34,
+           35, 36, 37, 38, 39, 40, 41, 42, 44, 45,
+           46, 47, 48, 49, 50, 51, 53, 54, 55, 56),
+  region = tolower(state.name)
+)
+financial_state <- flourishing |>
+  filter(variable == "finworry") |>
+  filter(!is.na(stat), !is.na(FIPS)) |>
+  mutate(FIPS = as.numeric(FIPS)) |>
+  group_by(FIPS) |>
+  summarise(
+    mean_stat = mean(stat)
+  ) |>
+  left_join(state_codes, by = "FIPS")
+us_map <- map_data("state")
+us_map |>
+  left_join(financial_state, by = "region") |>
+  ggplot(aes(
+    x = long,
+    y = lat,
+    group = group,
+    fill = mean_stat
+  )) +
+  geom_polygon(color = "white") +
+  scale_fill_gradient(
+    low = "lightyellow",
+    high = "darkred"
+  ) +
+  coord_quickmap() +
+  labs(
+    title = "Financial Worry Across U.S. States",
+    subtitle = "Average scores from 2010 to 2023",
+    fill = "Mean Score"
+  ) +
+  theme_void()
+```
+
 
 **4. Summary**
 From the boxplots, I found that happiness and loneliness have very similar median scores, both around 0.15. However, loneliness has a larger quartile range than happiness. Both indicators also have several outliers, with happiness having more visible positive outliers and loneliness having more visible negative outliers.
