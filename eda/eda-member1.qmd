@@ -3,8 +3,9 @@ title: Lionel Liu EDA milestone 4
 ---
 
 
-##Milestone 4: EDA
-##1. Import the Data
+**Milestone 4: EDA**
+
+## 1. Import the Data
 
 ```{r}
 library(tidyverse)
@@ -13,8 +14,8 @@ flourishing <- read_csv("../data/raw/flourishingStateYear.csv")
 
 
 
-##2. Basic data exploration
-##2.1 Data Structure
+## 2. Basic Data Exploration
+**2.1 Data Structure**
 
 ```{r}
 dim(flourishing)
@@ -29,7 +30,7 @@ The dataset includes 50,938 observations and nine variables, covering the years 
 
 
 
-##2.2 Explore the Variables
+**2.2 Explore the Variables**
 ```{r}
 flourishing |>
   count(variable, sort = TRUE)
@@ -43,8 +44,8 @@ flourishing |>
 
 
 
-##3. Data Cleaning and Distribution
-##3.1 Select Relevant Variables
+## 3. Data Cleaning and Distribution
+**3.1 Select Relevant Variables**
 ```{r}
 wellbeing <- flourishing |>
   filter(variable %in% c("happiness", "loneliness"))
@@ -53,7 +54,7 @@ head(wellbeing)
 ```
 
 
-##3.2 Clean the Data
+**3.2 Clean the Data**
 ```{r}
 wellbeing_clean <- wellbeing |>
   filter(
@@ -68,7 +69,7 @@ summary(wellbeing_clean)
 
 
 
-##3.3 Numerical Summary
+**3.3 Numerical Summary**
 ```{r}
 wellbeing_clean |>
   group_by(variable) |>
@@ -84,7 +85,7 @@ wellbeing_clean |>
 
 
 
-##Visualization 1: Distribution of Happiness and Loneliness
+## Visualization 1: Distribution of Happiness and Loneliness
 
 ```{r}
 #| fig-cap: "Distribution of happiness and loneliness expression scores across state-year observations."
@@ -110,7 +111,7 @@ wellbeing_clean |>
 
 
 
-##Visualization 2: Happiness and Loneliness Over Time
+## Visualization 2: Happiness and Loneliness Over Time
 ```{r}
 annual_wellbeing <- wellbeing_clean |>
   group_by(year, variable) |>
@@ -138,7 +139,7 @@ annual_wellbeing |>
   theme_minimal()
 ```
 
-##eshape the Data for only loneliness and happiness
+## reshape the Data for only loneliness and happiness
 
 ```{r}
 wellbeing_wide <- wellbeing_clean |>
@@ -159,7 +160,7 @@ head(wellbeing_wide)
 
 
 
-##Visualization 3: Happiness vs. Loneliness (valid tweet counts)
+## Visualization 3: Happiness vs. Loneliness (valid tweet counts)
 ```{r}
 #| fig-cap: "Distribution of valid tweet counts for happiness and loneliness."
 #| fig-alt: "Two histograms showing the number of valid tweets for happiness and loneliness."
@@ -177,7 +178,7 @@ wellbeing_clean |>
   theme_minimal()
 ```
 
-##4. Summary
+**4. Summary**
 From the boxplots, I found that happiness and loneliness have very similar median scores, both around 0.15. However, loneliness has a larger quartile range than happiness. Both indicators also have several outliers, with happiness having more visible positive outliers and loneliness having more visible negative outliers.
 
 The line graph shows that happiness and loneliness often move in opposite directions over time. The most interesting finding is that happiness increased sharply in 2016 and 2017, while loneliness decreased significantly during the same period. After 2017, both scores returned closer to their previous levels. This makes me wonder what happened during those two years and whether these changes were related to social events or the way the data was collected.
