@@ -104,7 +104,7 @@ wellbeing_clean |>
   ) +
   theme_minimal()
 ```
-
+From the boxplots, I found the job satisfaction has a much higher median than financial worry. The median score of job satisfaction is approximately 0.40, the financial worry is around 0.05. Job satisfaction also has a larger interquartile range, suggesting greater variability in the middle 50% of the observations. Both indicators have extreme negative outliers at -1.
 
 
 
@@ -136,6 +136,8 @@ annual_wellbeing |>
   ) +
   theme_minimal()
 ```
+
+The line graph shows that financial worry and job satisfaction often move in opposite directions over time. The most interesting finding is that job satisfaction increased sharply between 2015 and 2017, while financial worry decreased significantly. After 2017, the difference between the two indicators gradually became smaller. Both indicators remained relatively stable from 2020 to 2023. This makes me wonder whether the unusual changes in 2016 and 2017 were related to economic conditions, political events, or changes in data collection.
 
 **reshaping the Data for only loneliness and happiness**
 ```{r}
@@ -175,8 +177,10 @@ wellbeing_clean |>
   ) +
   theme_minimal()
 ```
+From the histograms, I found that both financial worry and job satisfaction have right-skewed distributions of valid tweet counts. Most observations have relatively small numbers of valid tweets, while a few observations have extremely large numbers. Financial worry has a much wider distribution of tweet counts than job satisfaction. However, this graph does not explain whether differences in tweet counts are related to the population of each state or whether they affect the reliability of the scores.
 
-## visualization 5
+
+## visualization 4
 **reshaping data**
 ```{r}
 economic_wellbeing <- flourishing |>
@@ -223,7 +227,9 @@ economic_wellbeing_wide |>
 
 ```
 
-## visualization 6
+The scatterplot shows a clear negative relationship between financial worry and happiness. As financial worry scores increase, happiness scores generally decrease. Most observations follow the overall downward trend, although several extreme observations appear at financial worry scores of -1 and 1. This suggests that financial worry may be associated with lower happiness scores. However, the visualization does not establish a causal relationship between the two variables.
+
+## visualization 5
 ```{r}
 #| fig-cap: "Annual average proportions of tweets related to political, economic, and social topics from 2010 to 2023."
 #| fig-alt: "A faceted line graph comparing changes in the proportion of tweets related to political, economic, and social topics."
@@ -263,7 +269,10 @@ flourishing |>
   ) +
   theme_minimal()
 ```
-## visualization 7
+The faceted line graphs show different patterns across economic, political, and social topics. The proportions of tweets related to financial worry and job satisfaction increased significantly in 2016 and 2017. Political voice became more frequently discussed after 2018, while government approval remained relatively low throughout the period. Happiness consistently had the highest proportion of tweets, while loneliness declined noticeably in 2016 and 2017. These findings make me think whether changes in economic conditions are associated with changes in political and economic discussions on Twitter.
+
+
+## visualization 6
 ```{r}
 #| fig-cap: "Average financial worry scores across the contiguous United States from 2010 to 2023."
 #| fig-alt: "A choropleth map showing differences in financial worry scores across states."
@@ -294,10 +303,12 @@ us_map |>
     fill = mean_stat
   )) +
   geom_polygon(color = "white") +
-  scale_fill_gradient(
-    low = "lightyellow",
-    high = "darkred"
-  ) +
+scale_fill_gradientn(
+  colours = c("#F7FBFF", "#6BAED6", "#2171B5", "#08306B"),
+  limits = c(-0.25, 0.60),
+  breaks = c(-0.2, 0, 0.2, 0.4, 0.6)
+) +
+  
   coord_quickmap() +
   labs(
     title = "Financial Worry Across U.S. States",
@@ -306,14 +317,52 @@ us_map |>
   ) +
   theme_void()
 ```
+The choropleth map shows noticeable geographic differences in average financial worry scores across U.S. states. Oregon has the highest average score, while Kansas has one of the lowest scores. Louisiana, Connecticut, and Kentucky also have relatively high scores. However, there is no clear geographic pattern across the entire country. This makes me wonder whether differences in state-level GDP growth, unemployment rates, population, or other economic conditions could help explain these geographic differences
 
+
+```{r}
+#| fig-cap: "Average job satisfaction scores across the contiguous United States from 2010 to 2023."
+#| fig-alt: "A choropleth map showing differences in job satisfaction scores across states."
+
+job_state <- flourishing |>
+  filter(variable == "jobsat") |>
+  filter(!is.na(stat), !is.na(FIPS)) |>
+  mutate(FIPS = as.numeric(FIPS)) |>
+  group_by(FIPS) |>
+  summarise(
+    mean_stat = mean(stat)
+  ) |>
+  left_join(state_codes, by = "FIPS")
+
+us_map <- map_data("state")
+
+us_map |>
+  left_join(job_state, by = "region") |>
+  ggplot(aes(
+    x = long,
+    y = lat,
+    group = group,
+    fill = mean_stat
+  )) +
+  geom_polygon(color = "white") +
+scale_fill_gradientn(
+  colours = c("#F7FBFF", "#6BAED6", "#2171B5", "#08306B"),
+  limits = c(-0.25, 0.60),
+  breaks = c(-0.2, 0, 0.2, 0.4, 0.6)
+) +
+  coord_quickmap() +
+  labs(
+    title = "Job Satisfaction Across U.S. States",
+    subtitle = "Average scores from 2010 to 2023",
+    fill = "Mean Score"
+  ) +
+  theme_void()
+```
 
 **4. Summary**
-From the boxplots, I found that happiness and loneliness have very similar median scores, both around 0.15. However, loneliness has a larger quartile range than happiness. Both indicators also have several outliers, with happiness having more visible positive outliers and loneliness having more visible negative outliers.
-
-The line graph shows that happiness and loneliness often move in opposite directions over time. The most interesting finding is that happiness increased sharply in 2016 and 2017, while loneliness decreased significantly during the same period. After 2017, both scores returned closer to their previous levels. This makes me wonder what happened during those two years and whether these changes were related to social events or the way the data was collected.
-
-From the histograms, I found that both happiness and loneliness have right-skewed distributions of valid tweet counts. Most observations have relatively small numbers of valid tweets, while a few observations have extremely large numbers. Happiness has a wider distribution of tweet counts than loneliness.However, this graph does not tell me whether the number of valid tweets affects happiness and loneliness scores. It also does not show which states or years have the largest numbers of valid tweets.
-
+Income differences are partially reflected in Twitter posts across U.S. states.
+Income shows slight relationship with financial worry and only a weak negative relationship with job satisfaction scores.
+Financial worry and job satisfaction scores are negatively associated across states.
+Social media discussion topics also change over time, suggesting that income may not be the only relevant factor.
 
 
