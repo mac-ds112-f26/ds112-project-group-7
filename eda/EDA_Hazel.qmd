@@ -1,0 +1,326 @@
+---
+title: "Data Cleaning: State-Year Flourishing Indicators"
+author: "Hazel Chen"
+format: html
+---
+
+## Packages
+
+```{r}
+#| label: packages
+#| message: false
+
+library(tidyverse)
+library(ggthemes)
+```
+
+## Data Source
+
+The data are word-embedding based well-being indicators, one row per indicator, state, and year. Income comes from a second, independent source.
+
+- Flourishing: Harvard Dataverse, file ID 13094128
+- Income: U.S. Bureau of Economic Analysis, table CAINC1
+- Local copies: `PM/data/flourishingStateYear.csv`,
+  `PM/data/CAINC1__ALL_AREAS_1969_2024.csv`
+- Checked against the publisher's MD5: `52726e0396c5b064bf97b513d355ecd2`
+
+## Import Data
+
+Read the local csv into `flourishing`.
+
+```{r}
+#| label: import
+#| message: false
+
+DATA_PATH <- "../data/flourishingStateYear.csv"
+
+# FIPS is a two-digit state code. Pinning it to character stops readr from reading it as a number and dropping the leading zeros.
+flourishing <- read_csv(DATA_PATH, col_types = cols(FIPS = col_character()))
+```
+
+## Check the Imported Data
+
+### Size
+
+Confirm how many observations and variables came in.
+
+```{r}
+#| label: check-size
+
+nrow(flourishing)
+ncol(flourishing)
+```
+
+### Missing Values
+
+Count missing values in every column at once, before any later calculation
+silently drops them.
+
+```{r}
+#| label: check-missing
+
+colSums(is.na(flourishing))
+```
+
+### Rows Without a State
+
+Check which observations carry no FIPS code, since they cannot be used in
+state-level analysis.
+
+```{r}
+#| label: check-national-rows
+
+flourishing |>
+  filter(is.na(FIPS)) |>
+  count(year)
+```
+
+### Coverage by Year
+
+Check how many rows each year contributes.
+
+```{r}
+#| label: check-year-coverage
+
+flourishing |>
+  count(year)
+```
+
+## Clean
+
+### Drop Non-Indicator Rows
+
+The "q2_" through "q6_" rows are per-category tweet counts rather than flourishing indicators, so they are removed before any analysis. The table
+drops from 50,938 to 33,650 rows.
+
+```{r}
+#| label: clean-drop-q-block
+
+# These rows are missing from the published codebook and their stat is always 1, so plotting them would draw a flat line at 1 instead of a score.
+flourishing_clean <- flourishing |>
+  filter(!str_detect(variable, "^q[0-9]_"))
+```
+
+### Remaining Indicators
+
+Confirm how many dimensions survive the drop.
+
+```{r}
+#| label: check-variable-coverage
+
+flourishing_clean |>
+  count(variable)
+```
+
+## Exploring the Flourishing Data
+
+### Readable State Names
+
+Attach state names so the charts below can be read without a FIPS lookup.
+
+```{r}
+#| label: state-lookup
+#| warning: false
+
+state_lookup <- read_csv(
+  "../data/CAINC1__ALL_AREAS_1969_2024.csv",
+  col_types = cols(.default = "c"),
+  show_col_types = FALSE
+) |>
+  filter(
+    LineCode == "3",
+    nchar(GeoFIPS) == 5,
+    str_ends(GeoFIPS, "000"),
+    GeoFIPS != "00000",
+    str_detect(GeoFIPS, "^[0-5]")
+  ) |>
+  transmute(FIPS = str_sub(GeoFIPS, 1, 2), state = GeoName)
+```
+
+
+```{r}
+#| label: fig-worry-jobsat-average
+#| fig-cap: "Financial worry and job satisfaction averaged over 2010-2023, one point per state. The line is a linear fit."
+
+flourishing_clean |>
+  filter(variable %in% c("finworry", "jobsat"), !is.na(FIPS)) |>
+  group_by(FIPS, variable) |>
+  summarise(mean_stat = mean(stat, na.rm = TRUE), .groups = "drop") |>
+  pivot_wider(names_from = variable, values_from = mean_stat) |>
+  ggplot(aes(x = finworry, y = jobsat)) +
+  geom_point(size = 2, alpha = 0.6) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "#2c7fb8") +
+  labs(
+    x = "Financial worry (2010-2023 average)",
+    y = "Job satisfaction (2010-2023 average)"
+  )
+```
+
+
+### How Much Do States Differ?
+
+The same 2023 scores, sorted, show how far apart the states actually are.
+
+```{r}
+#| label: ranked-state-plot
+
+# Both dimensions need the identical sorted dot plot, so the plotting is
+# written once and called twice; only the dimension and its axis label change.
+ranked_state_plot <- function(data, dimension, axis_label) {
+  data |>
+    filter(year == 2023, variable == dimension) |>
+    inner_join(state_lookup, by = "FIPS") |>
+    ggplot(aes(x = stat, y = fct_reorder(state, stat))) +
+    geom_segment(aes(x = 0, xend = stat, yend = state), color = "grey75") +
+    geom_point(size = 2) +
+    labs(x = axis_label, y = NULL)
+}
+```
+
+```{r}
+#| label: fig-state-spread
+#| fig-cap: "Financial worry score by state, 2023. Each dot is one state's annual score."
+#| fig-height: 9
+
+ranked_state_plot(flourishing_clean, "finworry", "Financial worry score (2023)")
+```
+
+The spread runs from Alaska (-0.04) to Oregon (0.51) against a national mean of 0.22, and Oregon sits about **four standard deviations** above that mean. That gap is worth treating with suspicion rather than as a headline: Oregon's 2023 score rests on half a year of tweets, and its own history swings from -0.60 in 2016 to +0.32 in 2019.
+
+```{r}
+#| label: fig-state-spread-jobsat
+#| fig-cap: "Job satisfaction score by state, 2023. Each dot is one state's annual score."
+#| fig-height: 9
+
+ranked_state_plot(flourishing_clean, "jobsat", "Job satisfaction score (2023)")
+```
+
+Job satisfaction has no comparable outlier. The dots step down evenly from Vermont (0.61) to California (0.15), with no single state pulled away from the pack, which is why its map read as a smooth gradient while the worry map read as flat with one dark state.
+
+## Income Data
+
+The second source is per capita personal income by state. It is used here as a way to explain why states differ, not as an outcome.
+
+The two questions this section works toward:
+
+1. Do `finworry` and `jobsat` move together across states?
+2. Can the variation in the “salience" and "scoring" of these dimensions in 2023 be predicted by variation in state-level income per capita that same year?
+
+### Import Income
+
+Read the BEA table and keep one income value per state.
+
+```{r}
+#| label: import-income
+#| warning: false
+
+# BEA ships this as a zipped csv with four footnote lines at the end, so every column is read as text and converted afterwards; otherwise the footnotes break the column types. Those four lines also raise a harmless parse warning, which is muted above.
+
+INCOME_PATH <- "../data/CAINC1__ALL_AREAS_1969_2024.csv"
+
+# LineCode 3 is per capita personal income. State rows are five-digit codes ending in "000"; "00000" is the national total and codes starting with 6 or 7 are territories, so those are removed. The first two digits are already the state FIPS used by the flourishing data, so no name matching is needed.
+income <- read_csv(INCOME_PATH, col_types = cols(.default = "c")) |>
+  filter(
+    LineCode == "3",
+    nchar(GeoFIPS) == 5,
+    str_ends(GeoFIPS, "000"),
+    GeoFIPS != "00000",
+    str_detect(GeoFIPS, "^[0-5]")
+  ) |>
+  transmute(FIPS = str_sub(GeoFIPS, 1, 2), pcpi = as.numeric(`2023`))
+```
+
+### Check Income
+
+Confirm one row per state and a plausible income range.
+
+```{r}
+#| label: check-income
+
+# 51 rows means 50 states plus DC; the range should run from roughly $50k to roughly $107k for 2023.
+nrow(income)
+range(income$pcpi)
+```
+
+
+### Build the State Table
+
+The wider check below needs one row per state, so the long table is reshaped
+once.
+
+```{r}
+#| label: state-scores
+
+state_scores <- function(data) {
+  data |>
+    filter(!is.na(FIPS)) |>
+    group_by(FIPS, variable) |>
+    summarise(
+      stat = mean(stat, na.rm = TRUE),
+      salience = mean(salience, na.rm = TRUE),
+      .groups = "drop"
+    ) |>
+    pivot_wider(names_from = variable, values_from = c(stat, salience))
+}
+```
+
+```{r}
+#| label: build-state-panel
+
+# The 2014-2023 average shrinks the year-to-year noise that dominates a single state-year score, so the wider check runs on the average rather than on one year that may not represent the state.
+state_avg <- flourishing_clean |>
+  filter(year >= 2014) |>
+  state_scores() |>
+  inner_join(income, by = "FIPS") |>
+  inner_join(state_lookup, by = "FIPS")
+```
+
+### Salience and Income
+
+Salience is the share of tweets that express a dimension, so it measures how
+often people bring it up rather than how positive they sound.
+
+```{r}
+#| label: fig-salience-income
+#| fig-cap: "Salience of financial worry and job satisfaction against per capita personal income, 2023. Each point is one state."
+
+flourishing_clean |>
+  filter(year == 2023, variable %in% c("finworry", "jobsat")) |>
+  inner_join(income, by = "FIPS") |>
+  ggplot(aes(x = pcpi / 1000, y = salience)) +
+  geom_point(size = 2, alpha = 0.6) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "#2c7fb8") +
+  facet_wrap(~ variable, scales = "free_y") +
+  labs(x = "Per capita personal income (2023, thousands of USD)", y = "Salience")
+```
+
+The two dimensions behave differently. Financial worry is mentioned **more**
+often in richer states (r = 0.46), while job satisfaction shows no gradient at
+all (r = -0.06). What income moves is how often these topics come up.
+
+### Score and Income
+
+The score is the other half of the pair: the average tone of the tweets that
+mention a dimension, not how often it is mentioned.
+
+```{r}
+#| label: fig-stat-income
+#| fig-cap: "Financial worry and job satisfaction scores against per capita personal income, 2023. Each point is one state; the y-axis is free within each panel."
+
+flourishing_clean |>
+  filter(year == 2023, variable %in% c("finworry", "jobsat")) |>
+  inner_join(income, by = "FIPS") |>
+  ggplot(aes(x = pcpi / 1000, y = stat)) +
+  geom_point(size = 2, alpha = 0.6) +
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "#2c7fb8") +
+  facet_wrap(~ variable, scales = "free_y") +
+  labs(x = "Per capita personal income (2023, thousands of USD)", y = "Score")
+```
+
+
+## References
+
+- Iacus, S. M., Jain, D., Nasuto, A., Porro, G., Carammia, M., & Vezzulli, A. (2025). *The Human Flourishing Geographic Index: A County-Level Dataset for the United States, 2013-2023.* arXiv:2511.03915.<https://arxiv.org/abs/2511.03915>
+- Iacus, S. M., Jain, D., Nasuto, A., Porro, G., Carammia, M., & Vezzulli, A. (2025). *Human Flourishing Geographic Index (USA, 2013-2023)* [Data set], version 3.1. Harvard Dataverse.<https://doi.org/10.7910/DVN/T39JBY>
+- *Flourishing Dimensions Codebook* (`Indicators.md`), Harvard Dataverse,file ID 13094545.<https://dataverse.harvard.edu/file.xhtml?fileId=13094545>
+- U.S. Bureau of Economic Analysis. (2026). *Personal Income by County,Metro, and Other Areas* (CAINC1) [Data set].<https://apps.bea.gov/regional/zip/CAINC1.zip>
