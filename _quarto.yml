@@ -56,7 +56,6 @@ book:
     #   - icon: "filetype-doc"
     #     href: "https://link-to-tool"
 
-book:
   chapters:
     - index.qmd
 
