@@ -56,22 +56,9 @@ book:
     #   - icon: "filetype-doc"
     #     href: "https://link-to-tool"
 
+book:
   chapters:
     - index.qmd
-
-    - part: "EDA"
-      chapters:
-        - eda/eda-Lionel.qmd
-        - eda/EDA_Hazel.qmd
-
-#  appendices:
-#  - appx/proposal.qmd
-#  - appx/case-study.qmd
-#  - wa/wa-member1.qmd
-#  - wa/wa-member2.qmd
-#  - wa/wa-member3.qmd
-
-
 
 format:
   html:
