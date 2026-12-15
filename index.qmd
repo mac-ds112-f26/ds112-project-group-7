@@ -1,43 +1,51 @@
 ---
-title: "Report"
+title: "Income and Twitter Activity Across U.S. States"
+author: "Lionel Liu and Hazel Chen"
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
 
-Your report goes here.
+## Motivation
+Social media has become an important part of people's daily lives, and Twitter is a mainway to observe online activity across different U.S. states at the same time,.
+We were interested in whether states with higher income levels also tend to have more Twitter activity per person. We also wanted to explore whether this relationship changes over time and differs across states with different population densities.
+This project is important because it helps us understand how economic conditions and online activity may be related. It also shows why we should consider differences between states rather than assuming the same relationship exists everywhere.
 
-Research question
+## Research Questions
+1. How does the relationship between per capita personal income and tweets per capita across U.S. states vary from 2013 to 2023?
+2. How does this relationship vary across states with different population densities?
+3. How does this relationship differ between states with slow and fast income growth?
 
-1. What is the relationship between income and social media expressions across U.S. states?
-2. How does this relationship differ between states with larger and smaller populations?
-3. How does this relationship vary across states with different population densities?
+## Background
+Per capita personal income (PCPI) measures the average personal income per person in a state, while tweets per capita measures Twitter activity relative to the state's population.
 
-## data import
-*media dataset import*
+In this project, we combine Twitter activity data with income and population data from 2013 to 2023. We examine the relationship between income and Twitter activity across U.S. states and explore how this relationship varies over time and across different population density groups.
+
+
 ```{r}
 library(tidyverse)
 flourishing <- read_csv("data/raw/flourishingStateYear.csv")
 ```
-*income dataset import*
+
 ```{r}
 library(tidyverse)
 income <- read_csv("data/raw/CAINC1__ALL_AREAS_1969_2025.csv")
 ```
-*dataset cleaning for media dataset "two parameter that we want to focus on"* 
+ 
 ```{r}
 wellbeing <- flourishing |>
   filter(variable %in% c("finworry", "jobsat"))
-head(wellbeing)
 ```
-*cleaning all missing value according to state and mean score*
+
 ```{r}
 wellbeing_clean <- wellbeing |>
   filter(
     !is.na(stat),
     !is.na(FIPS)
   )
-dim(wellbeing_clean)
-summary(wellbeing_clean)
 ```
-*income dataset cleaning process*
+
 ```{r}
 income_state <- income |>
   mutate(
@@ -48,15 +56,13 @@ income_state <- income |>
     GeoFIPS <= 56000,
     GeoFIPS %% 1000 == 0
   )
-head(income_state)
 ```
 ```{r}
 income_selected <- income_state |>
   filter(LineCode %in% c(2, 3)) |>
   select(GeoFIPS, GeoName, LineCode, `2013`:`2023`)
-head(income_selected)
 ```
-*data reshape for income dataset (year setting)*
+
 ```{r}
 income_long <- income_selected |>
   pivot_longer(
@@ -69,7 +75,6 @@ income_long <- income_selected |>
     year = as.numeric(year),
     value = as.numeric(value)
   )
-head(income_long)
 ```
 ```{r}
 income_clean <- income_long |>
@@ -77,10 +82,8 @@ income_clean <- income_long |>
     !is.na(GeoFIPS),
     !is.na(value)
   )
-dim(income_clean)
-summary(income_clean)
 ```
-*unifying FIPS for both two dataset*
+
 ```{r}
 income_wide <- income_clean |>
   mutate(
@@ -97,12 +100,10 @@ income_wide <- income_clean |>
     values_from = value
   ) |>
   rename(state = GeoName)
-head(income_wide)
 ```
 
-## VIZ 1/research question 1: relationship between income per state related to usage of Social media per state in one single year(2013,2018,2023)
+## VIZ 1+2/research question 1: How does the relationship between per capita personal income and tweets per capita (across U.S. states) vary from 2013 to 2023?
 
-*reshape & join(combine) dataset*
 ```{r}
 media_usage <- flourishing |>
   filter(
@@ -122,133 +123,40 @@ usage_income <- media_usage |>
   mutate(
     tweets_per_capita = ntweets / population
   )
-head(usage_income)
 ```
-*Visualization(2023)*
+*Visualization 1(2023)*
 ```{r}
 #| fig-cap: "Relationship between per capita personal income and tweets per capita across U.S. states in 2023."
 #| fig-alt: "A scatterplot showing the relationship between state income levels and tweets per capita."
 usage_income |>
+  filter(year == 2023) |>
   ggplot(aes(
-    x = PCPI,
+    x = PCPI / 1000,
     y = tweets_per_capita
   )) +
   geom_point(
-    color = "red",
+    color = "#E76F51",
     alpha = 0.7,
     size = 3
   ) +
   geom_smooth(
     method = "lm",
-    se = FALSE
+    se = FALSE,
+    color = "#264653"
   ) +
   labs(
-    title = "Income and Social Media Usage",
-    subtitle = "Across U.S. States in 2023",
-    x = "Per Capita Personal Income ($)",
+    title = "Income and Twitter Activity",
+    subtitle = "U.S. States, 2023",
+    x = "Per Capita Personal Income (Thousand USD)",
     y = "Tweets per Capita"
   ) +
-  theme_minimal()
+  theme_classic()
 ```
-*reshape & join(combine) dataset*
+*Data Insight:*
+In 2023, states with higher income per capita also had more tweets per capita. The correlation is 0.53 when DC is included, but only 0.20 without it. This is because DC is an extreme outlier on both measures.There is a positive but unstable relationship between state income per capita and tweet number per capita; it depends heavily on one place that is not even a state. The interesting part is that DC looks like a outlier, One possible reason for this pattern might be DC is the center of the federal government, it has many government workers, journalists, and people involved in politics. These groups may use Twitter more often, which could help explain why DC has both high income and high Twitter activity.
+
 ```{r}
-media_usage <- flourishing |>
-  filter(
-    year == 2020,
-    variable == "finworry",
-    !is.na(ntweets),
-    !is.na(FIPS)
-  ) |>
-  mutate(FIPS = as.numeric(FIPS)) |>
-  select(FIPS, year, ntweets)
-usage_income <- media_usage |>
-  inner_join(
-    income_wide,
-    by = c("FIPS", "year")
-  ) |>
-  filter(!is.na(population), population > 0) |>
-  mutate(
-    tweets_per_capita = ntweets / population
-  )
-head(usage_income)
-```
-*Visualization(2020)*
-```{r}
-#| fig-cap: "Relationship between per capita personal income and tweets per capita across U.S. states in 2020."
-#| fig-alt: "A scatterplot showing the relationship between state income levels and tweets per capita."
-usage_income |>
-  ggplot(aes(
-    x = PCPI,
-    y = tweets_per_capita
-  )) +
-  geom_point(
-    color = "steelblue",
-    alpha = 0.7,
-    size = 3
-  ) +
-  geom_smooth(
-    method = "lm",
-    se = FALSE
-  ) +
-  labs(
-    title = "Income and Social Media Usage",
-    subtitle = "Across U.S. States in 2020",
-    x = "Per Capita Personal Income ($)",
-    y = "Tweets per Capita"
-  ) +
-  theme_minimal()
-```
-*reshape & join(combine) dataset*
-```{r}
-media_usage <- flourishing |>
-  filter(
-    year == 2017,
-    variable == "finworry",
-    !is.na(ntweets),
-    !is.na(FIPS)
-  ) |>
-  mutate(FIPS = as.numeric(FIPS)) |>
-  select(FIPS, year, ntweets)
-usage_income <- media_usage |>
-  inner_join(
-    income_wide,
-    by = c("FIPS", "year")
-  ) |>
-  filter(!is.na(population), population > 0) |>
-  mutate(
-    tweets_per_capita = ntweets / population
-  )
-head(usage_income)
-```
-*Visualization(2017)*
-```{r}
-#| fig-cap: "Relationship between per capita personal income and tweets per capita across U.S. states in 2017."
-#| fig-alt: "A scatterplot showing the relationship between state income levels and tweets per capita."
-usage_income |>
-  ggplot(aes(
-    x = PCPI,
-    y = tweets_per_capita
-  )) +
-  geom_point(
-    color = "green",
-    alpha = 0.7,
-    size = 3
-  ) +
-  geom_smooth(
-    method = "lm",
-    se = FALSE
-  ) +
-  labs(
-    title = "Income and Social Media Usage",
-    subtitle = "Across U.S. States in 2017",
-    x = "Per Capita Personal Income ($)",
-    y = "Tweets per Capita"
-  ) +
-  theme_minimal()
-```
-VIZ 2 / research question 2 income relationship between each income according to a state level(population level)
-```{r}
-media_usage <- flourishing |>
+media_usage_all <- flourishing |>
   filter(
     year >= 2013,
     year <= 2023,
@@ -258,44 +166,67 @@ media_usage <- flourishing |>
   ) |>
   mutate(FIPS = as.numeric(FIPS)) |>
   select(FIPS, year, ntweets)
-usage_income <- media_usage |>
-  inner_join(
-    income_wide,
-    by = c("FIPS", "year")
-  ) |>
-  filter(population > 0) |>
+
+usage_income_all <- media_usage_all |>
+  inner_join(income_wide, by = c("FIPS", "year")) |>
+  filter(!is.na(population), population > 0) |>
   mutate(
     tweets_per_capita = ntweets / population
   )
-#| fig-width: 12
-#| fig-height: 10
-#| fig-cap: "Relationship between income and social media usage across U.S. states from 2013 to 2023."
-#| fig-alt: "Eleven scatterplots showing the relationship between per capita personal income and tweets per capita for each year."
+```
 
-usage_income |>
+*visualization 2(2013-2023)*
+```{r}
+#| echo: false
+#| fig-cap: "Relationship between per capita personal income and tweets per capita across U.S. states from 2013 to 2023. Each panel represents one year, with a fitted linear regression line."
+#| fig-alt: "Eleven scatterplots showing income and tweets per capita for each year from 2013 to 2023. Each panel includes a fitted regression line."
+
+usage_income_all |>
   ggplot(aes(
-    x = PCPI,
+    x = PCPI / 1000,
     y = tweets_per_capita
   )) +
   geom_point(
-    color = "red",
-    alpha = 0.7
+    color = "#E76F51",
+    alpha = 0.7,
+    size = 1.8
   ) +
   geom_smooth(
     method = "lm",
-    se = FALSE
+    se = FALSE,
+    color = "#264653"
   ) +
-  facet_wrap(~year, ncol = 3) +
+  facet_wrap(
+    ~year,
+    ncol = 3,
+    axes = "all",
+    axis.labels = "all"
+  ) +
+  scale_x_continuous(
+    limits = c(30, 110),
+    breaks = c(40, 60, 80, 100)
+  ) +
+  scale_y_continuous(
+    limits = c(0, 6),
+    breaks = c(0, 2, 4, 6)
+  ) +
   labs(
-    title = "Income and Social Media Usage Across U.S. States",
+    title = "Income and Twitter Activity Across Years",
     subtitle = "2013–2023",
-    x = "Per Capita Personal Income ($)",
+    x = "Per Capita Personal Income (Thousand USD)",
     y = "Tweets per Capita"
   ) +
-  theme_minimal()
+  theme_classic() +
+  theme(
+    strip.background = element_blank()
+  )
 ```
+*Data insight:*
+The scatterplots show a positive relationship between income and tweets per capita in most years from 2013 to 2023. However, the strength of this relationship changes over time. The trend lines are steeper in some years, such as 2014 and 2019, while they are much flatter in 2016, 2017, and 2023. One interesting pattern is that a few states have much higher Twitter activity than the others, which may influence the overall relationship. Most states are grouped close together, especially in later years.
+
+## VIZ 3,4 / research question 2 How does the relationship between income and tweets per capita vary across states with different population densities?
 ```{r}
-yearly_correlation <- usage_income |>
+yearly_correlation <- usage_income_all |>
   group_by(year) |>
   summarise(
     correlation = cor(
@@ -306,14 +237,13 @@ yearly_correlation <- usage_income |>
   )
 yearly_correlation
 ```
-
 ```{r}
 state_area <- tibble(
   state = state.name,
   area = state.x77[, "Area"]
 )
 
-density_data <- usage_income |>
+density_data <- usage_income_all |>
   inner_join(state_area, by = "state") |>
   mutate(
     population_density = population / area
@@ -332,25 +262,66 @@ density_data <- usage_income |>
     )
   ) |>
   ungroup()
+```
+
+*visualization 3(2023)*
+```{r}
+#| echo: false
+#| fig-cap: "Relationship between per capita personal income and tweets per capita across U.S. states in 2023, grouped by population density. Each facet represents one density group and includes a fitted linear regression line."
+#| fig-alt: "Three faceted scatterplots showing income and tweets per capita in 2023 for low-, medium-, and high-density states, each with a fitted regression line."
+
 density_data |>
-  filter(year == 2014) |>
+  filter(year == 2023) |>
   ggplot(aes(
-    x = PCPI,
+    x = PCPI / 1000,
     y = tweets_per_capita,
     color = density_group
   )) +
-  geom_point(alpha = 0.7, size = 2.5) +
-  geom_smooth(method = "lm", se = FALSE) +
-  facet_wrap(~density_group) +
+  geom_point(
+    alpha = 0.7,
+    size = 2.5
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE
+  ) +
+  facet_wrap(
+    ~density_group,
+    nrow = 1,
+    axes = "all",
+    axis.labels = "all"
+  ) +
+  scale_color_manual(
+    values = c(
+      "Low Density" = "#E76F51",
+      "Medium Density" = "#009E73",
+      "High Density" = "#264653"
+    )
+  ) +
+  scale_x_continuous(
+    limits = c(45, 110),
+    breaks = c(50, 70, 90, 110)
+  ) +
+  scale_y_continuous(
+    limits = c(0, 0.20),
+    breaks = c(0, 0.05, 0.10, 0.15, 0.20)
+  ) +
   labs(
-    title = "Income and Social Media Usage by Population Density",
+    title = "Income and Twitter Activity by Population Density",
     subtitle = "2023",
-    x = "Per Capita Personal Income ($)",
+    x = "Per Capita Personal Income (Thousand USD)",
     y = "Tweets per Capita"
   ) +
-  theme_minimal() +
-  theme(legend.position = "none")
+  theme_classic() +
+  theme(
+    strip.background = element_blank(),
+    legend.position = "none"
+  )
 ```
+*Data Insight:*
+We split the states into three density groups (17, 17 and 16 states) and look at the 2023 scatter in each. Low density r = 0.07, medium r = 0.06 — essentially flat. High density r = 0.38, which is clearly positive. The relationship between income and tweet is not universal. It is observed in densely populated states but not in sparse states. One possible reason for this pattern is that high-density states have more urban areas, where income levels and social media activity may be influenced by similar factors. Differences in population composition and Twitter usage could also affect the relationship.
+
+*correlation calculation*
 ```{r}
 density_correlation <- density_data |>
   group_by(year, density_group) |>
@@ -362,9 +333,8 @@ density_correlation <- density_data |>
     ),
     .groups = "drop"
   )
-
-density_correlation
 ```
+
 ```{r}
 density_correlation <- density_data |>
   group_by(year, density_group) |>
@@ -385,80 +355,168 @@ density_average <- density_correlation |>
   )
 ```
 
-
+*visualization 4(2013-2023)*
 ```{r}
+#| echo: false
+#| fig-cap: "Average annual Pearson correlation between per capita personal income and tweets per capita across low-, medium-, and high-density states from 2013 to 2023."
+#| fig-alt: "Bar chart comparing the average yearly Pearson correlations for three population density groups. Bars above zero indicate positive correlations, while bars below zero indicate negative correlations."
 density_average |>
   ggplot(aes(
     x = density_group,
     y = average_correlation,
     fill = density_group
   )) +
-  geom_col(width = 0.55) +
+  geom_col(width = 0.55, show.legend = FALSE) +
+  geom_hline(
+    yintercept = 0,
+    linewidth = 1.5,
+    color = "black"
+  ) +
+  # Positive correlation labels
   geom_text(
-    aes(
-      label = sprintf("%.3f", average_correlation),
-      vjust = if_else(average_correlation >= 0, -0.7, 1.5)
-    ),
-    color = "#193D40",
+    data = density_average |> filter(average_correlation >= 0),
+    aes(label = round(average_correlation, 3)),
+    vjust = -0.7,
+    size = 7,
     fontface = "bold",
-    size = 6
+    color = "#183c43"
   ) +
-  scale_fill_manual(
-    values = c(
-      "Low Density" = "#E69F00",
-      "Medium Density" = "#009E73",
-      "High Density" = "#264653"
-    )
+
+  # Negative correlation labels
+  geom_text(
+    data = density_average |> filter(average_correlation < 0),
+    aes(label = round(average_correlation, 3)),
+    vjust = 1.7,
+    size = 7,
+    fontface = "bold",
+    color = "#183c43"
   ) +
-  scale_y_continuous(
-    limits = c(-0.10, 0.27),
-    breaks = seq(-0.10, 0.25, 0.05)
-  ) +
+  scale_fill_manual(values = c(
+    "Low Density" = "#E69F00",
+    "Medium Density" = "#E76F51",
+    "High Density" = "#264E5A"
+  )) +
+  coord_cartesian(ylim = c(-0.14, 0.45)) +
   labs(
     title = "Income–Twitter Correlation by Population Density",
-    subtitle = "Average Annual Pearson Correlation (2013–2023)",
-    x = NULL,
-    y = "Average Correlation"
+    subtitle = "Average Annual Pearson Correlation, 2013–2023",
+    x = "Population Density Group",
+    y = "Average Pearson Correlation"
   ) +
-  theme_minimal(base_size = 14) +
+  theme_minimal(base_size = 18) +
   theme(
-    legend.position = "none",
-    plot.title = element_text(face = "bold", size = 18),
-    plot.subtitle = element_text(color = "gray40"),
-    panel.grid.major.x = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.text.x = element_text(face = "bold", size = 13)
+    panel.grid = element_blank(),
+    axis.line.y = element_line(color = "black"),
+    axis.ticks.y = element_line(color = "black")
   )
 ```
+*Data Insight:*
+High-density states have the strongest positive average correlation (0.212), followed by low-density states (0.087). Medium-density states have a slightly negative average correlation (−0.044). , so the average lands near zero.Therefore, we can see that the density gradient is not a single-year difference; the high-density group stays clearly above the low-density group across the decade.One possible explanation is that high-density states often have larger urban populations, where both income levels and social media activity may be higher. In contrast, medium-density states may have more differences in income and Twitter usage patterns, which could help explain their weaker average correlation.
+
+
+## visualization 5/research question 3 How does the relationship between income and tweets per capita vary across states with different Income Growth rate? (high vs low)
+
 ```{r}
-density_data |>
-  filter(year == 2023) |>
-  ggplot(aes(x = PCPI, y = tweets_per_capita)) +
-  geom_point(color = "steelblue", alpha = 0.7) +
-  geom_smooth(method = "lm", se = FALSE) +
-  facet_wrap(~density_group) +
+# Prepare Twitter activity for 2013–2023
+media_usage <- flourishing |>
+  filter(
+    year >= 2013,
+    year <= 2023,
+    variable == "finworry",
+    !is.na(ntweets),
+    !is.na(FIPS)
+  ) |>
+  mutate(FIPS = as.numeric(FIPS)) |>
+  select(FIPS, year, ntweets)
+# Join Twitter activity with income and population data
+usage_income <- media_usage |>
+  inner_join(income_wide, by = c("FIPS", "year")) |>
+  filter(population > 0) |>
+  mutate(
+    tweets_per_capita = ntweets / population
+  )
+```
+
+```{r}
+inc2013 <- usage_income |>
+  filter(year == 2013) |>
+  select(FIPS, inc_2013 = PCPI)
+data2023 <- usage_income |>
+  filter(year == 2023)
+growth <- data2023 |>
+  inner_join(inc2013, by = "FIPS") |>
+  filter(state != "District of Columbia") |>
+  mutate(
+    growth = (PCPI / inc_2013 - 1) * 100
+  ) |>
+  mutate(
+    growth_group = ntile(growth, 2),
+    growth_group = factor(
+      growth_group,
+      levels = c(1, 2),
+      labels = c("Slow growth", "Fast growth")
+    )
+  )
+```
+
+```{r}
+growth |>
+  group_by(growth_group) |>
+  summarise(
+    states = n(),
+    correlation = cor(
+      PCPI,
+      tweets_per_capita,
+      use = "complete.obs"
+    )
+  )
+```
+
+```{r}
+#| fig-cap: "Relationship between income and tweets per capita in 2023, grouped by income growth from 2013 to 2023. Each point represents one U.S. state. Washington, D.C. is excluded."
+#| fig-alt: "Two scatterplots comparing income and tweets per capita in states with slow and fast income growth."
+
+growth |>
+  ggplot(aes(
+    x = PCPI / 1000,
+    y = tweets_per_capita,
+    color = growth_group
+  )) +
+  geom_point(
+    alpha = 0.7,
+    size = 2.5
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = FALSE
+  ) +
+  facet_wrap(
+    ~growth_group,
+    nrow = 1,
+    axes = "all",
+    axis.labels = "all"
+  ) +
+  scale_color_manual(
+  values = c(
+    "Slow growth" = "#E76F51",
+    "Fast growth" = "#264653"
+  )
+  ) +
+  scale_x_continuous(
+    breaks = c(40, 60, 80, 100)
+  ) +
   labs(
-    title = "Income and Twitter Activity by Population Density",
-    subtitle = "2023",
-    x = "Per Capita Personal Income ($)",
+    title = "Income and Twitter Activity by Income Growth",
+    subtitle = "Slow vs. Fast Income Growth States, 2023",
+    x = "Per Capita Personal Income (Thousand USD)",
     y = "Tweets per Capita"
   ) +
-  theme_minimal()
-```
-```{r}
-usage_income |>
-  filter(year == 2023) |>
-  summarise(n = n())
-```
-```{r}
-density_data |>
-  filter(year == 2023) |>
-  group_by(density_group) |>
-  summarise(
-    min_density = round(min(population_density), 2),
-    max_density = round(max(population_density), 2),
-    n_states = n(),
-    .groups = "drop"
+  theme_classic() +
+  theme(
+    strip.background = element_blank(),
+    legend.position = "none"
   )
 ```
+*Data Insight*
+Stronger correlation between income and tweets per capita is observed in states with slow income growth (0.37) than in states with fast income growth (0.09). One possible explanation is that states with different income growth rates may also differ geographically. These differences could affect both income levels and Twitter activity. Basically differences in population composition and social media usage patterns may help explain why the income–tweet relationship is stronger in slow-growth states.In slow-growing states, tweet use may vary with income, while in fast-growing states tweet use may already be common across income groups.
 

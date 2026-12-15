@@ -20,8 +20,8 @@ The data are word-embedding based well-being indicators, one row per indicator, 
 
 - Flourishing: Harvard Dataverse, file ID 13094128
 - Income: U.S. Bureau of Economic Analysis, table CAINC1
-- Local copies: `PM/data/flourishingStateYear.csv`,
-  `PM/data/CAINC1__ALL_AREAS_1969_2024.csv`
+- Local copies: `data/raw/flourishingStateYear.csv`,
+  `data/raw/CAINC1__ALL_AREAS_1969_2025.csv`
 - Checked against the publisher's MD5: `52726e0396c5b064bf97b513d355ecd2`
 
 ## Import Data
@@ -32,7 +32,7 @@ Read the local csv into `flourishing`.
 #| label: import
 #| message: false
 
-DATA_PATH <- "../data/flourishingStateYear.csv"
+DATA_PATH <- "../data/raw/flourishingStateYear.csv"
 
 # FIPS is a two-digit state code. Pinning it to character stops readr from reading it as a number and dropping the leading zeros.
 flourishing <- read_csv(DATA_PATH, col_types = cols(FIPS = col_character()))
@@ -123,7 +123,7 @@ Attach state names so the charts below can be read without a FIPS lookup.
 #| warning: false
 
 state_lookup <- read_csv(
-  "../data/CAINC1__ALL_AREAS_1969_2024.csv",
+"../data/raw/CAINC1__ALL_AREAS_1969_2025.csv",
   col_types = cols(.default = "c"),
   show_col_types = FALSE
 ) |>
@@ -216,7 +216,7 @@ Read the BEA table and keep one income value per state.
 
 # BEA ships this as a zipped csv with four footnote lines at the end, so every column is read as text and converted afterwards; otherwise the footnotes break the column types. Those four lines also raise a harmless parse warning, which is muted above.
 
-INCOME_PATH <- "../data/CAINC1__ALL_AREAS_1969_2024.csv"
+INCOME_PATH <- "../data/raw/CAINC1__ALL_AREAS_1969_2025.csv"
 
 # LineCode 3 is per capita personal income. State rows are five-digit codes ending in "000"; "00000" is the national total and codes starting with 6 or 7 are territories, so those are removed. The first two digits are already the state FIPS used by the flourishing data, so no name matching is needed.
 income <- read_csv(INCOME_PATH, col_types = cols(.default = "c")) |>
