@@ -2,99 +2,101 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Project Title",
+    "title": "Income and Twitter Activity Across U.S. States",
     "section": "",
-    "text": "Your report goes here.\n\n\nCode\n# a test code chunk",
+    "text": "Motivation\nSocial media has become an important part of people’s daily lives, and Twitter is a mainway to observe online activity across different U.S. states at the same time,. We were interested in whether states with higher income levels also tend to have more Twitter activity per person. We also wanted to explore whether this relationship changes over time and differs across states with different population densities. This project is important because it helps us understand how economic conditions and online activity may be related. It also shows why we should consider differences between states rather than assuming the same relationship exists everywhere.",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
   },
   {
-    "objectID": "eda/eda-member1.html",
-    "href": "eda/eda-member1.html",
-    "title": "Member 1 First Name & Last Name Initial",
-    "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "objectID": "index.html#research-questions",
+    "href": "index.html#research-questions",
+    "title": "Income and Twitter Activity Across U.S. States",
+    "section": "Research Questions",
+    "text": "Research Questions\n\nHow does the relationship between per capita personal income and tweets per capita across U.S. states vary from 2013 to 2023?\nHow does this relationship vary across states with different population densities?\nHow does this relationship differ between states with slow and fast income growth?",
     "crumbs": [
-      "EDA",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
   },
   {
-    "objectID": "eda/eda-member2.html",
-    "href": "eda/eda-member2.html",
-    "title": "Member 2 First Name & Last Name Initial",
-    "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "objectID": "index.html#background",
+    "href": "index.html#background",
+    "title": "Income and Twitter Activity Across U.S. States",
+    "section": "Background",
+    "text": "Background\nPer capita personal income (PCPI) measures the average personal income per person in a state, while tweets per capita measures Twitter activity relative to the state’s population.\nIn this project, we combine Twitter activity data with income and population data from 2013 to 2023. We examine the relationship between income and Twitter activity across U.S. states and explore how this relationship varies over time and across different population density groups.",
     "crumbs": [
-      "EDA",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
   },
   {
-    "objectID": "eda/eda-member3.html",
-    "href": "eda/eda-member3.html",
-    "title": "Member 3 First Name & Last Name Initial",
-    "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "objectID": "index.html#viz-12research-question-1-how-does-the-relationship-between-per-capita-personal-income-and-tweets-per-capita-across-u.s.-states-vary-from-2013-to-2023",
+    "href": "index.html#viz-12research-question-1-how-does-the-relationship-between-per-capita-personal-income-and-tweets-per-capita-across-u.s.-states-vary-from-2013-to-2023",
+    "title": "Income and Twitter Activity Across U.S. States",
+    "section": "VIZ 1+2/research question 1: How does the relationship between per capita personal income and tweets per capita (across U.S. states) vary from 2013 to 2023?",
+    "text": "VIZ 1+2/research question 1: How does the relationship between per capita personal income and tweets per capita (across U.S. states) vary from 2013 to 2023?\nVisualization 1(2023)\n\n\n\n\n\nRelationship between per capita personal income and tweets per capita across U.S. states in 2023.\n\n\n\n\nData Insight: In 2023, states with higher income per capita also had more tweets per capita. The correlation is 0.53 when DC is included, but only 0.20 without it. This is because DC is an extreme outlier on both measures.There is a positive but unstable relationship between state income per capita and tweet number per capita; it depends heavily on one place that is not even a state. The interesting part is that DC looks like a outlier, One possible reason for this pattern might be DC is the center of the federal government, it has many government workers, journalists, and people involved in politics. These groups may use Twitter more often, which could help explain why DC has both high income and high Twitter activity.\nvisualization 2(2013-2023)\n\n\n\n\n\nRelationship between per capita personal income and tweets per capita across U.S. states from 2013 to 2023. Each panel represents one year, with a fitted linear regression line.\n\n\n\n\nData insight: The scatterplots show a positive relationship between income and tweets per capita in most years from 2013 to 2023. However, the strength of this relationship changes over time. The trend lines are steeper in some years, such as 2014 and 2019, while they are much flatter in 2016, 2017, and 2023. One interesting pattern is that a few states have much higher Twitter activity than the others, which may influence the overall relationship. Most states are grouped close together, especially in later years.",
     "crumbs": [
-      "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
   },
   {
-    "objectID": "appx/proposal.html",
-    "href": "appx/proposal.html",
-    "title": "Appendix A — Proposal",
-    "section": "",
-    "text": "Title: GDP impacted by Social media?!\nTeam: Hazel, Lionel\nDescription: this project mainly focuses on discovering the relationship between Social media and GDP growth, researching on whether the categories of social media post’s topics also reveal people’s perceptions about the economy.\nResearch question: Is there a relationship between GDP growth and the proportion of political posts on social media platforms (Instagram and Twitter) across U.S. states? Do the topics of social media posts reflect people’s perceptions of economic conditions? How does the relationship between political social media activity and GDP growth vary across states?\nThe reasons/inspirations behind choosing the topic: Social media is becoming an essential part of modern city life and a significant contributor to economic growth. We hope to take a closer look at the relationship between economy and media growth; it can also be interesting to visualise media usage together with other GDP contributors so as to better understand the role social media plays in a country’s economy.\none potential data set that can be used to answer the research questions URL: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/T39JBY Human Flourishing Geographic Index\ncommunication plan: Communication channel: Wechat + Email Response time: from 9 to 12 during the weekday Meeting time: Every Thursday 6-7pm\nRoles: Point of contact: Hazel Technical lead: Lionel Style lead: Hazel\nConflict solution: Our group would clarify the task division before begin working to make sure everyone is happy with the plan; If we missed a deadline, we would share the responsibility to make up for and split the potential consequences;\nImplementation plan Week 8 weekend: Hazel & Lionel discuss and confirm the final research topic and subtopics to work on. (To check data availability and method practicality) Week 9 Mon-Thur: PM 2: Loading datasets into R-studio + Initial cleaning and data preparation Week 9 Fri-Sun: PM3: Case study Week 10 Mon-Thur: Data Visualisation Week 10: Fri-Sun: PM4: EDA Week 11: Mon-thur: Improve data visualisation & Data analysis Week 11: Fri-Sun: Progress presentation Week 12: Mon-Thur: Organize Data analysis into coherent story Week 12: Fri-Sun: Initial presentation Week 13: Mon-Thur: Address issues reflected in the presentation Week 13: Fri-Sun: Wrap up the Report – complete the request in Deliverables; Double check the webpage presentation Week 14: Mon-Thur: Make presentation video & presentation slides.",
+    "objectID": "index.html#viz-34-research-question-2-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-population-densities",
+    "href": "index.html#viz-34-research-question-2-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-population-densities",
+    "title": "Income and Twitter Activity Across U.S. States",
+    "section": "VIZ 3,4 / research question 2 How does the relationship between income and tweets per capita vary across states with different population densities?",
+    "text": "VIZ 3,4 / research question 2 How does the relationship between income and tweets per capita vary across states with different population densities?\nvisualization 3(2023)\n\n\n\n\n\nRelationship between per capita personal income and tweets per capita across U.S. states in 2023, grouped by population density. Each facet represents one density group and includes a fitted linear regression line.\n\n\n\n\nData Insight: We split the states into three density groups (17, 17 and 16 states) and look at the 2023 scatter in each. Low density r = 0.07, medium r = 0.06 — essentially flat. High density r = 0.38, which is clearly positive. The relationship between income and tweet is not universal. It is observed in densely populated states but not in sparse states. One possible reason for this pattern is that high-density states have more urban areas, where income levels and social media activity may be influenced by similar factors. Differences in population composition and Twitter usage could also affect the relationship.\nvisualization 4(2013-2023)\n\n\n\n\n\nAverage annual Pearson correlation between per capita personal income and tweets per capita across low-, medium-, and high-density states from 2013 to 2023.\n\n\n\n\nData Insight: High-density states have the strongest positive average correlation (0.212), followed by low-density states (0.087). Medium-density states have a slightly negative average correlation (−0.044).One possible explanation is that high-density states have more urban areas, where income levels and Twitter activity may be influenced by similar factors. What is interesting is that the relationship does not become stronger as population density increases. Medium-density states actually have the weakest relationship, even compared to low-density states. One possible explanation is that states in the middle group may be more mixed in terms of urban and rural areas.",
     "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>A</span>  <span class='chapter-title'>Proposal</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
   },
   {
-    "objectID": "appx/case-study.html",
-    "href": "appx/case-study.html",
-    "title": "Appendix B — Case Study",
-    "section": "",
-    "text": "Your case study go here.",
+    "objectID": "index.html#visualization-5research-question-3-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-income-growth-rate-high-vs-low",
+    "href": "index.html#visualization-5research-question-3-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-income-growth-rate-high-vs-low",
+    "title": "Income and Twitter Activity Across U.S. States",
+    "section": "visualization 5/research question 3 How does the relationship between income and tweets per capita vary across states with different Income Growth rate? (high vs low)",
+    "text": "visualization 5/research question 3 How does the relationship between income and tweets per capita vary across states with different Income Growth rate? (high vs low)\n\n\n\n\n\nRelationship between income and tweets per capita in 2023, grouped by income growth from 2013 to 2023. Each point represents one U.S. state. Washington, D.C. is excluded.\n\n\n\n\nData Insight Stronger correlation between income and tweets per capita is observed in states with slow income growth (0.37) than in states with fast income growth (0.09). One possible explanation is that states with different income growth rates may also differ geographically. These differences could affect both income levels and Twitter activity. Basically differences in population composition and social media usage patterns may help explain why the income–tweet relationship is stronger in slow-growth states.In slow-growing states, tweet use may vary with income, while in fast-growing states tweet use may already be common across income groups.",
     "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Case Study</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
   },
   {
-    "objectID": "wa/wa-member1.html",
-    "href": "wa/wa-member1.html",
-    "title": "Appendix C — Member 1 First Name & Last Name Initial",
-    "section": "",
-    "text": "Work area to try code",
+    "objectID": "index.html#limitation",
+    "href": "index.html#limitation",
+    "title": "Income and Twitter Activity Across U.S. States",
+    "section": "limitation",
+    "text": "limitation\n\nThe tweet data is a sample does not represent all Twitter activity or the general population.\nThe collection volume varies widely across years\nDC is an extreme outlier and materially changes the results\nIncome is measured in nominal dollar We did not adjust it for inflation; U.S. prices rose about 31% over the period, so the nominal growth rates overstate real growth\nCorrelation does not establish causation A relationship between state income and tweeting could reflect a third factor, such as urbanization or age structure.",
     "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Member 1 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
   },
   {
-    "objectID": "wa/wa-member2.html",
-    "href": "wa/wa-member2.html",
-    "title": "Appendix D — Member 2 First Name & Last Name Initial",
-    "section": "",
-    "text": "Work area to try code",
+    "objectID": "index.html#conclusion",
+    "href": "index.html#conclusion",
+    "title": "Income and Twitter Activity Across U.S. States",
+    "section": "Conclusion",
+    "text": "Conclusion\nOverall, our research shows that income and Twitter activity generally have a positive relationship across U.S. states, but this relationship is not always consistent. It changes over time and differs across states with different population densities and income growth rates.The main takeaway is that income alone cannot fully explain Twitter activity. Other factors, such as population characteristics, regional differences, and social media usage patterns, may also play a role. Our findings suggest that it is important to consider differences between states when studying the relationship between economic conditions and social media activity.",
     "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>D</span>  <span class='chapter-title'>Member 2 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
   },
   {
-    "objectID": "wa/wa-member3.html",
-    "href": "wa/wa-member3.html",
-    "title": "Appendix E — Member 3 First Name & Last Name Initial",
-    "section": "",
-    "text": "Work area to try code",
+    "objectID": "index.html#future-works",
+    "href": "index.html#future-works",
+    "title": "Income and Twitter Activity Across U.S. States",
+    "section": "Future Works",
+    "text": "Future Works\nIn future research, we could use more complete Twitter data to reduce the influence of differences in data collection across states and years. We could also include information such as age and education, to see whether differences in population composition help explain the results across density and income growth groups. Finally, we could use inflation-adjusted income data to make comparisons between 2013 and 2023 more accurate.",
     "crumbs": [
-      "Appendices",
-      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Member 3 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#final-presentation-video",
+    "href": "index.html#final-presentation-video",
+    "title": "Income and Twitter Activity Across U.S. States",
+    "section": "Final Presentation Video",
+    "text": "Final Presentation Video\nThe following video summarizes our research questions, visualizations, and main findings.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
   }
 ]
