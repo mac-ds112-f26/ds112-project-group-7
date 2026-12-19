@@ -45,9 +45,9 @@ book:
       # footer text
 
   sidebar:
-    title: "Income and Twitter Activity"
-    logo: assets/sidebar-logo.png
-    logo-alt: "Random negative space illustration"
+    title: "Group 7"
+    logo: assets/project figure.png
+    logo-alt: "Group 7 project logo"
     collapse-level: 2
     style: "docked"
     pinned: true
@@ -58,6 +58,16 @@ book:
 
   chapters:
     - index.qmd
+
+    - part: "EDA"
+      chapters:
+        - eda/eda-Lionel.qmd
+        - eda/EDA_Hazel.qmd
+
+    - part: "Project Development"
+      chapters:
+        - appx/proposal.qmd
+        - appx/case-study.qmd
 
 format:
   html:

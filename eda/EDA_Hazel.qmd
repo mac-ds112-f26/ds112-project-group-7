@@ -1,5 +1,5 @@
 ---
-title: "Data Cleaning: State-Year Flourishing Indicators"
+title: "Hazel Chen's EDA"
 author: "Hazel Chen"
 format: html
 ---
