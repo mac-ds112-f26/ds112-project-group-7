@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Hazel Chen">
+
+<title>Hazel Chen’s EDA – Income and Twitter Activity Across U.S. States</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../appx/proposal.html" rel="next">
+<link href="../eda/eda-Lionel.html" rel="prev">
+<script src="../site_libs/cookie-consent/cookie-consent.js"></script>
+<link href="../site_libs/cookie-consent/cookie-consent.css" rel="stylesheet">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4d9afe2b8d18ee9fa5d0d57b5ed4214d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-447330ed7f5b14f08626394f08367e28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b1525fc7443f827935229f0f56e36607.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-447330ed7f5b14f08626394f08367e28.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+<script type="text/javascript" charset="UTF-8">
+document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({
+  "notice_banner_type":"simple",
+  "consent_type":"implied",
+  "palette":"light",
+  "language":"en",
+  "page_load_consent_levels":["strictly-necessary","functionality","tracking","targeting"],
+  "notice_banner_reject_button_hide":false,
+  "preferences_center_close_button_hide":false,
+  "website_name":""
+  ,
+"language":"en"
+  });
+});
+</script> 
+  
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../style/custom.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-Lionel.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/EDA_Hazel.html"><span class="chapter-title">Hazel Chen’s EDA</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../assets/project figure.png" alt="Group 7 project logo" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/project figure.png" alt="Group 7 project logo" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Group 7</a> 
+        <div class="sidebar-tools-main">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Income and Twitter Activity Across U.S. States</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">EDA</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../eda/eda-Lionel.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lione’s EDA</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../eda/EDA_Hazel.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Hazel Chen’s EDA</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Project Development</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appx/proposal.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Proposal</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appx/case-study.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">case-study.html</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#packages" id="toc-packages" class="nav-link active" data-scroll-target="#packages">Packages</a></li>
+  <li><a href="#data-source" id="toc-data-source" class="nav-link" data-scroll-target="#data-source">Data Source</a></li>
+  <li><a href="#import-data" id="toc-import-data" class="nav-link" data-scroll-target="#import-data">Import Data</a></li>
+  <li><a href="#check-the-imported-data" id="toc-check-the-imported-data" class="nav-link" data-scroll-target="#check-the-imported-data">Check the Imported Data</a>
+  <ul class="collapse">
+  <li><a href="#size" id="toc-size" class="nav-link" data-scroll-target="#size">Size</a></li>
+  <li><a href="#missing-values" id="toc-missing-values" class="nav-link" data-scroll-target="#missing-values">Missing Values</a></li>
+  <li><a href="#rows-without-a-state" id="toc-rows-without-a-state" class="nav-link" data-scroll-target="#rows-without-a-state">Rows Without a State</a></li>
+  <li><a href="#coverage-by-year" id="toc-coverage-by-year" class="nav-link" data-scroll-target="#coverage-by-year">Coverage by Year</a></li>
+  </ul></li>
+  <li><a href="#clean" id="toc-clean" class="nav-link" data-scroll-target="#clean">Clean</a>
+  <ul class="collapse">
+  <li><a href="#drop-non-indicator-rows" id="toc-drop-non-indicator-rows" class="nav-link" data-scroll-target="#drop-non-indicator-rows">Drop Non-Indicator Rows</a></li>
+  <li><a href="#remaining-indicators" id="toc-remaining-indicators" class="nav-link" data-scroll-target="#remaining-indicators">Remaining Indicators</a></li>
+  </ul></li>
+  <li><a href="#exploring-the-flourishing-data" id="toc-exploring-the-flourishing-data" class="nav-link" data-scroll-target="#exploring-the-flourishing-data">Exploring the Flourishing Data</a>
+  <ul class="collapse">
+  <li><a href="#readable-state-names" id="toc-readable-state-names" class="nav-link" data-scroll-target="#readable-state-names">Readable State Names</a></li>
+  <li><a href="#how-much-do-states-differ" id="toc-how-much-do-states-differ" class="nav-link" data-scroll-target="#how-much-do-states-differ">How Much Do States Differ?</a></li>
+  </ul></li>
+  <li><a href="#income-data" id="toc-income-data" class="nav-link" data-scroll-target="#income-data">Income Data</a>
+  <ul class="collapse">
+  <li><a href="#import-income" id="toc-import-income" class="nav-link" data-scroll-target="#import-income">Import Income</a></li>
+  <li><a href="#check-income" id="toc-check-income" class="nav-link" data-scroll-target="#check-income">Check Income</a></li>
+  <li><a href="#build-the-state-table" id="toc-build-the-state-table" class="nav-link" data-scroll-target="#build-the-state-table">Build the State Table</a></li>
+  <li><a href="#salience-and-income" id="toc-salience-and-income" class="nav-link" data-scroll-target="#salience-and-income">Salience and Income</a></li>
+  <li><a href="#score-and-income" id="toc-score-and-income" class="nav-link" data-scroll-target="#score-and-income">Score and Income</a></li>
+  </ul></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-body" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../eda/eda-Lionel.html">EDA</a></li><li class="breadcrumb-item"><a href="../eda/EDA_Hazel.html"><span class="chapter-title">Hazel Chen’s EDA</span></a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span class="chapter-title">Hazel Chen’s EDA</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta column-body">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Hazel Chen </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="packages" class="level2">
+<h2 class="anchored" data-anchor-id="packages">Packages</h2>
+</section>
+<section id="data-source" class="level2">
+<h2 class="anchored" data-anchor-id="data-source">Data Source</h2>
+<p>The data are word-embedding based well-being indicators, one row per indicator, state, and year. Income comes from a second, independent source.</p>
+<ul>
+<li>Flourishing: Harvard Dataverse, file ID 13094128</li>
+<li>Income: U.S. Bureau of Economic Analysis, table CAINC1</li>
+<li>Local copies: <code>data/raw/flourishingStateYear.csv</code>, <code>data/raw/CAINC1__ALL_AREAS_1969_2025.csv</code></li>
+<li>Checked against the publisher’s MD5: <code>52726e0396c5b064bf97b513d355ecd2</code></li>
+</ul>
+</section>
+<section id="import-data" class="level2">
+<h2 class="anchored" data-anchor-id="import-data">Import Data</h2>
+<p>Read the local csv into <code>flourishing</code>.</p>
+</section>
+<section id="check-the-imported-data" class="level2">
+<h2 class="anchored" data-anchor-id="check-the-imported-data">Check the Imported Data</h2>
+<section id="size" class="level3">
+<h3 class="anchored" data-anchor-id="size">Size</h3>
+<p>Confirm how many observations and variables came in.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 50938</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 9</code></pre>
+</div>
+</div>
+</section>
+<section id="missing-values" class="level3">
+<h3 class="anchored" data-anchor-id="missing-values">Missing Values</h3>
+<p>Count missing values in every column at once, before any later calculation silently drops them.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>   variable        stat     stat_se    salience     ntweets validtweets 
+          0        1983        3542           0           0           0 
+   natweets        FIPS        year 
+          0          55           0 </code></pre>
+</div>
+</div>
+</section>
+<section id="rows-without-a-state" class="level3">
+<h3 class="anchored" data-anchor-id="rows-without-a-state">Rows Without a State</h3>
+<p>Check which observations carry no FIPS code, since they cannot be used in state-level analysis.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 2
+   year     n
+  &lt;dbl&gt; &lt;int&gt;
+1  2013    55</code></pre>
+</div>
+</div>
+</section>
+<section id="coverage-by-year" class="level3">
+<h3 class="anchored" data-anchor-id="coverage-by-year">Coverage by Year</h3>
+<p>Check how many rows each year contributes.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 14 × 2
+    year     n
+   &lt;dbl&gt; &lt;int&gt;
+ 1  2010  1100
+ 2  2011  2203
+ 3  2012  3307
+ 4  2013  4163
+ 5  2014  4109
+ 6  2015  4028
+ 7  2016  3656
+ 8  2017  3739
+ 9  2018  4099
+10  2019  4120
+11  2020  4120
+12  2021  4119
+13  2022  4106
+14  2023  4069</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="clean" class="level2">
+<h2 class="anchored" data-anchor-id="clean">Clean</h2>
+<section id="drop-non-indicator-rows" class="level3">
+<h3 class="anchored" data-anchor-id="drop-non-indicator-rows">Drop Non-Indicator Rows</h3>
+<p>The “q2_” through “q6_” rows are per-category tweet counts rather than flourishing indicators, so they are removed before any analysis. The table drops from 50,938 to 33,650 rows.</p>
+</section>
+<section id="remaining-indicators" class="level3">
+<h3 class="anchored" data-anchor-id="remaining-indicators">Remaining Indicators</h3>
+<p>Confirm how many dimensions survive the drop.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 50 × 2
+   variable       n
+   &lt;chr&gt;      &lt;int&gt;
+ 1 afterlife    673
+ 2 altruism     673
+ 3 anxiety      673
+ 4 balance      673
+ 5 believegod   673
+ 6 belonging    673
+ 7 charity      673
+ 8 corruption   673
+ 9 delaygrat    673
+10 depression   673
+# ℹ 40 more rows</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="exploring-the-flourishing-data" class="level2">
+<h2 class="anchored" data-anchor-id="exploring-the-flourishing-data">Exploring the Flourishing Data</h2>
+<section id="readable-state-names" class="level3">
+<h3 class="anchored" data-anchor-id="readable-state-names">Readable State Names</h3>
+<p>Attach state names so the charts below can be read without a FIPS lookup.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-worry-jobsat-average" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-worry-jobsat-average-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="EDA_Hazel_files/figure-html/fig-worry-jobsat-average-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-worry-jobsat-average-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: Financial worry and job satisfaction averaged over 2010-2023, one point per state. The line is a linear fit.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="how-much-do-states-differ" class="level3">
+<h3 class="anchored" data-anchor-id="how-much-do-states-differ">How Much Do States Differ?</h3>
+<p>The same 2023 scores, sorted, show how far apart the states actually are.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-state-spread" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-state-spread-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="EDA_Hazel_files/figure-html/fig-state-spread-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-state-spread-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: Financial worry score by state, 2023. Each dot is one state’s annual score.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The spread runs from Alaska (-0.04) to Oregon (0.51) against a national mean of 0.22, and Oregon sits about <strong>four standard deviations</strong> above that mean. That gap is worth treating with suspicion rather than as a headline: Oregon’s 2023 score rests on half a year of tweets, and its own history swings from -0.60 in 2016 to +0.32 in 2019.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-state-spread-jobsat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-state-spread-jobsat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="EDA_Hazel_files/figure-html/fig-state-spread-jobsat-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-state-spread-jobsat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.3: Job satisfaction score by state, 2023. Each dot is one state’s annual score.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Job satisfaction has no comparable outlier. The dots step down evenly from Vermont (0.61) to California (0.15), with no single state pulled away from the pack, which is why its map read as a smooth gradient while the worry map read as flat with one dark state.</p>
+</section>
+</section>
+<section id="income-data" class="level2">
+<h2 class="anchored" data-anchor-id="income-data">Income Data</h2>
+<p>The second source is per capita personal income by state. It is used here as a way to explain why states differ, not as an outcome.</p>
+<p>The two questions this section works toward:</p>
+<ol type="1">
+<li>Do <code>finworry</code> and <code>jobsat</code> move together across states?</li>
+<li>Can the variation in the “salience” and “scoring” of these dimensions in 2023 be predicted by variation in state-level income per capita that same year?</li>
+</ol>
+<section id="import-income" class="level3">
+<h3 class="anchored" data-anchor-id="import-income">Import Income</h3>
+<p>Read the BEA table and keep one income value per state.</p>
+</section>
+<section id="check-income" class="level3">
+<h3 class="anchored" data-anchor-id="check-income">Check Income</h3>
+<p>Confirm one row per state and a plausible income range.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 51</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  49698 107332</code></pre>
+</div>
+</div>
+</section>
+<section id="build-the-state-table" class="level3">
+<h3 class="anchored" data-anchor-id="build-the-state-table">Build the State Table</h3>
+<p>The wider check below needs one row per state, so the long table is reshaped once.</p>
+</section>
+<section id="salience-and-income" class="level3">
+<h3 class="anchored" data-anchor-id="salience-and-income">Salience and Income</h3>
+<p>Salience is the share of tweets that express a dimension, so it measures how often people bring it up rather than how positive they sound.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-salience-income" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-salience-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="EDA_Hazel_files/figure-html/fig-salience-income-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-salience-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.4: Salience of financial worry and job satisfaction against per capita personal income, 2023. Each point is one state.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The two dimensions behave differently. Financial worry is mentioned <strong>more</strong> often in richer states (r = 0.46), while job satisfaction shows no gradient at all (r = -0.06). What income moves is how often these topics come up.</p>
+</section>
+<section id="score-and-income" class="level3">
+<h3 class="anchored" data-anchor-id="score-and-income">Score and Income</h3>
+<p>The score is the other half of the pair: the average tone of the tweets that mention a dimension, not how often it is mentioned.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-stat-income" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stat-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="EDA_Hazel_files/figure-html/fig-stat-income-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stat-income-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.5: Financial worry and job satisfaction scores against per capita personal income, 2023. Each point is one state; the y-axis is free within each panel.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Iacus, S. M., Jain, D., Nasuto, A., Porro, G., Carammia, M., &amp; Vezzulli, A. (2025). <em>The Human Flourishing Geographic Index: A County-Level Dataset for the United States, 2013-2023.</em> arXiv:2511.03915.<a href="https://arxiv.org/abs/2511.03915" class="uri">https://arxiv.org/abs/2511.03915</a></li>
+<li>Iacus, S. M., Jain, D., Nasuto, A., Porro, G., Carammia, M., &amp; Vezzulli, A. (2025). <em>Human Flourishing Geographic Index (USA, 2013-2023)</em> [Data set], version 3.1. Harvard Dataverse.<a href="https://doi.org/10.7910/DVN/T39JBY" class="uri">https://doi.org/10.7910/DVN/T39JBY</a></li>
+<li><em>Flourishing Dimensions Codebook</em> (<code>Indicators.md</code>), Harvard Dataverse,file ID 13094545.<a href="https://dataverse.harvard.edu/file.xhtml?fileId=13094545" class="uri">https://dataverse.harvard.edu/file.xhtml?fileId=13094545</a></li>
+<li>U.S. Bureau of Economic Analysis. (2026). <em>Personal Income by County,Metro, and Other Areas</em> (CAINC1) [Data set].<a href="https://apps.bea.gov/regional/zip/CAINC1.zip" class="uri">https://apps.bea.gov/regional/zip/CAINC1.zip</a></li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation column-body">
+  <div class="nav-page nav-page-previous">
+      <a href="../eda/eda-Lionel.html" class="pagination-link" aria-label="Lione's EDA">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Lione’s EDA</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../appx/proposal.html" class="pagination-link" aria-label="Proposal">
+        <span class="nav-page-text"><span class="chapter-title">Proposal</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1"></a><span class="co">---</span></span>
+<span id="cb9-2"><a href="#cb9-2"></a><span class="an">title:</span><span class="co"> "Hazel Chen's EDA"</span></span>
+<span id="cb9-3"><a href="#cb9-3"></a><span class="an">author:</span><span class="co"> "Hazel Chen"</span></span>
+<span id="cb9-4"><a href="#cb9-4"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb9-5"><a href="#cb9-5"></a><span class="co">---</span></span>
+<span id="cb9-6"><a href="#cb9-6"></a></span>
+<span id="cb9-7"><a href="#cb9-7"></a><span class="fu">## Packages</span></span>
+<span id="cb9-8"><a href="#cb9-8"></a></span>
+<span id="cb9-11"><a href="#cb9-11"></a><span class="in">```{r}</span></span>
+<span id="cb9-12"><a href="#cb9-12"></a><span class="co">#| label: packages</span></span>
+<span id="cb9-13"><a href="#cb9-13"></a><span class="co">#| message: false</span></span>
+<span id="cb9-14"><a href="#cb9-14"></a></span>
+<span id="cb9-15"><a href="#cb9-15"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb9-16"><a href="#cb9-16"></a><span class="fu">library</span>(ggthemes)</span>
+<span id="cb9-17"><a href="#cb9-17"></a><span class="in">```</span></span>
+<span id="cb9-18"><a href="#cb9-18"></a></span>
+<span id="cb9-19"><a href="#cb9-19"></a><span class="fu">## Data Source</span></span>
+<span id="cb9-20"><a href="#cb9-20"></a></span>
+<span id="cb9-21"><a href="#cb9-21"></a>The data are word-embedding based well-being indicators, one row per indicator, state, and year. Income comes from a second, independent source.</span>
+<span id="cb9-22"><a href="#cb9-22"></a></span>
+<span id="cb9-23"><a href="#cb9-23"></a><span class="ss">- </span>Flourishing: Harvard Dataverse, file ID 13094128</span>
+<span id="cb9-24"><a href="#cb9-24"></a><span class="ss">- </span>Income: U.S. Bureau of Economic Analysis, table CAINC1</span>
+<span id="cb9-25"><a href="#cb9-25"></a><span class="ss">- </span>Local copies: <span class="in">`data/raw/flourishingStateYear.csv`</span>,</span>
+<span id="cb9-26"><a href="#cb9-26"></a>  <span class="in">`data/raw/CAINC1__ALL_AREAS_1969_2025.csv`</span></span>
+<span id="cb9-27"><a href="#cb9-27"></a><span class="ss">- </span>Checked against the publisher's MD5: <span class="in">`52726e0396c5b064bf97b513d355ecd2`</span></span>
+<span id="cb9-28"><a href="#cb9-28"></a></span>
+<span id="cb9-29"><a href="#cb9-29"></a><span class="fu">## Import Data</span></span>
+<span id="cb9-30"><a href="#cb9-30"></a></span>
+<span id="cb9-31"><a href="#cb9-31"></a>Read the local csv into <span class="in">`flourishing`</span>.</span>
+<span id="cb9-32"><a href="#cb9-32"></a></span>
+<span id="cb9-35"><a href="#cb9-35"></a><span class="in">```{r}</span></span>
+<span id="cb9-36"><a href="#cb9-36"></a><span class="co">#| label: import</span></span>
+<span id="cb9-37"><a href="#cb9-37"></a><span class="co">#| message: false</span></span>
+<span id="cb9-38"><a href="#cb9-38"></a></span>
+<span id="cb9-39"><a href="#cb9-39"></a>DATA_PATH <span class="ot">&lt;-</span> <span class="st">"../data/raw/flourishingStateYear.csv"</span></span>
+<span id="cb9-40"><a href="#cb9-40"></a></span>
+<span id="cb9-41"><a href="#cb9-41"></a><span class="co"># FIPS is a two-digit state code. Pinning it to character stops readr from reading it as a number and dropping the leading zeros.</span></span>
+<span id="cb9-42"><a href="#cb9-42"></a>flourishing <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(DATA_PATH, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">FIPS =</span> <span class="fu">col_character</span>()))</span>
+<span id="cb9-43"><a href="#cb9-43"></a><span class="in">```</span></span>
+<span id="cb9-44"><a href="#cb9-44"></a></span>
+<span id="cb9-45"><a href="#cb9-45"></a><span class="fu">## Check the Imported Data</span></span>
+<span id="cb9-46"><a href="#cb9-46"></a></span>
+<span id="cb9-47"><a href="#cb9-47"></a><span class="fu">### Size</span></span>
+<span id="cb9-48"><a href="#cb9-48"></a></span>
+<span id="cb9-49"><a href="#cb9-49"></a>Confirm how many observations and variables came in.</span>
+<span id="cb9-50"><a href="#cb9-50"></a></span>
+<span id="cb9-53"><a href="#cb9-53"></a><span class="in">```{r}</span></span>
+<span id="cb9-54"><a href="#cb9-54"></a><span class="co">#| label: check-size</span></span>
+<span id="cb9-55"><a href="#cb9-55"></a></span>
+<span id="cb9-56"><a href="#cb9-56"></a><span class="fu">nrow</span>(flourishing)</span>
+<span id="cb9-57"><a href="#cb9-57"></a><span class="fu">ncol</span>(flourishing)</span>
+<span id="cb9-58"><a href="#cb9-58"></a><span class="in">```</span></span>
+<span id="cb9-59"><a href="#cb9-59"></a></span>
+<span id="cb9-60"><a href="#cb9-60"></a><span class="fu">### Missing Values</span></span>
+<span id="cb9-61"><a href="#cb9-61"></a></span>
+<span id="cb9-62"><a href="#cb9-62"></a>Count missing values in every column at once, before any later calculation</span>
+<span id="cb9-63"><a href="#cb9-63"></a>silently drops them.</span>
+<span id="cb9-64"><a href="#cb9-64"></a></span>
+<span id="cb9-67"><a href="#cb9-67"></a><span class="in">```{r}</span></span>
+<span id="cb9-68"><a href="#cb9-68"></a><span class="co">#| label: check-missing</span></span>
+<span id="cb9-69"><a href="#cb9-69"></a></span>
+<span id="cb9-70"><a href="#cb9-70"></a><span class="fu">colSums</span>(<span class="fu">is.na</span>(flourishing))</span>
+<span id="cb9-71"><a href="#cb9-71"></a><span class="in">```</span></span>
+<span id="cb9-72"><a href="#cb9-72"></a></span>
+<span id="cb9-73"><a href="#cb9-73"></a><span class="fu">### Rows Without a State</span></span>
+<span id="cb9-74"><a href="#cb9-74"></a></span>
+<span id="cb9-75"><a href="#cb9-75"></a>Check which observations carry no FIPS code, since they cannot be used in</span>
+<span id="cb9-76"><a href="#cb9-76"></a>state-level analysis.</span>
+<span id="cb9-77"><a href="#cb9-77"></a></span>
+<span id="cb9-80"><a href="#cb9-80"></a><span class="in">```{r}</span></span>
+<span id="cb9-81"><a href="#cb9-81"></a><span class="co">#| label: check-national-rows</span></span>
+<span id="cb9-82"><a href="#cb9-82"></a></span>
+<span id="cb9-83"><a href="#cb9-83"></a>flourishing <span class="sc">|&gt;</span></span>
+<span id="cb9-84"><a href="#cb9-84"></a>  <span class="fu">filter</span>(<span class="fu">is.na</span>(FIPS)) <span class="sc">|&gt;</span></span>
+<span id="cb9-85"><a href="#cb9-85"></a>  <span class="fu">count</span>(year)</span>
+<span id="cb9-86"><a href="#cb9-86"></a><span class="in">```</span></span>
+<span id="cb9-87"><a href="#cb9-87"></a></span>
+<span id="cb9-88"><a href="#cb9-88"></a><span class="fu">### Coverage by Year</span></span>
+<span id="cb9-89"><a href="#cb9-89"></a></span>
+<span id="cb9-90"><a href="#cb9-90"></a>Check how many rows each year contributes.</span>
+<span id="cb9-91"><a href="#cb9-91"></a></span>
+<span id="cb9-94"><a href="#cb9-94"></a><span class="in">```{r}</span></span>
+<span id="cb9-95"><a href="#cb9-95"></a><span class="co">#| label: check-year-coverage</span></span>
+<span id="cb9-96"><a href="#cb9-96"></a></span>
+<span id="cb9-97"><a href="#cb9-97"></a>flourishing <span class="sc">|&gt;</span></span>
+<span id="cb9-98"><a href="#cb9-98"></a>  <span class="fu">count</span>(year)</span>
+<span id="cb9-99"><a href="#cb9-99"></a><span class="in">```</span></span>
+<span id="cb9-100"><a href="#cb9-100"></a></span>
+<span id="cb9-101"><a href="#cb9-101"></a><span class="fu">## Clean</span></span>
+<span id="cb9-102"><a href="#cb9-102"></a></span>
+<span id="cb9-103"><a href="#cb9-103"></a><span class="fu">### Drop Non-Indicator Rows</span></span>
+<span id="cb9-104"><a href="#cb9-104"></a></span>
+<span id="cb9-105"><a href="#cb9-105"></a>The "q2_" through "q6_" rows are per-category tweet counts rather than flourishing indicators, so they are removed before any analysis. The table</span>
+<span id="cb9-106"><a href="#cb9-106"></a>drops from 50,938 to 33,650 rows.</span>
+<span id="cb9-107"><a href="#cb9-107"></a></span>
+<span id="cb9-110"><a href="#cb9-110"></a><span class="in">```{r}</span></span>
+<span id="cb9-111"><a href="#cb9-111"></a><span class="co">#| label: clean-drop-q-block</span></span>
+<span id="cb9-112"><a href="#cb9-112"></a></span>
+<span id="cb9-113"><a href="#cb9-113"></a><span class="co"># These rows are missing from the published codebook and their stat is always 1, so plotting them would draw a flat line at 1 instead of a score.</span></span>
+<span id="cb9-114"><a href="#cb9-114"></a>flourishing_clean <span class="ot">&lt;-</span> flourishing <span class="sc">|&gt;</span></span>
+<span id="cb9-115"><a href="#cb9-115"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">str_detect</span>(variable, <span class="st">"^q[0-9]_"</span>))</span>
+<span id="cb9-116"><a href="#cb9-116"></a><span class="in">```</span></span>
+<span id="cb9-117"><a href="#cb9-117"></a></span>
+<span id="cb9-118"><a href="#cb9-118"></a><span class="fu">### Remaining Indicators</span></span>
+<span id="cb9-119"><a href="#cb9-119"></a></span>
+<span id="cb9-120"><a href="#cb9-120"></a>Confirm how many dimensions survive the drop.</span>
+<span id="cb9-121"><a href="#cb9-121"></a></span>
+<span id="cb9-124"><a href="#cb9-124"></a><span class="in">```{r}</span></span>
+<span id="cb9-125"><a href="#cb9-125"></a><span class="co">#| label: check-variable-coverage</span></span>
+<span id="cb9-126"><a href="#cb9-126"></a></span>
+<span id="cb9-127"><a href="#cb9-127"></a>flourishing_clean <span class="sc">|&gt;</span></span>
+<span id="cb9-128"><a href="#cb9-128"></a>  <span class="fu">count</span>(variable)</span>
+<span id="cb9-129"><a href="#cb9-129"></a><span class="in">```</span></span>
+<span id="cb9-130"><a href="#cb9-130"></a></span>
+<span id="cb9-131"><a href="#cb9-131"></a><span class="fu">## Exploring the Flourishing Data</span></span>
+<span id="cb9-132"><a href="#cb9-132"></a></span>
+<span id="cb9-133"><a href="#cb9-133"></a><span class="fu">### Readable State Names</span></span>
+<span id="cb9-134"><a href="#cb9-134"></a></span>
+<span id="cb9-135"><a href="#cb9-135"></a>Attach state names so the charts below can be read without a FIPS lookup.</span>
+<span id="cb9-136"><a href="#cb9-136"></a></span>
+<span id="cb9-139"><a href="#cb9-139"></a><span class="in">```{r}</span></span>
+<span id="cb9-140"><a href="#cb9-140"></a><span class="co">#| label: state-lookup</span></span>
+<span id="cb9-141"><a href="#cb9-141"></a><span class="co">#| warning: false</span></span>
+<span id="cb9-142"><a href="#cb9-142"></a></span>
+<span id="cb9-143"><a href="#cb9-143"></a>state_lookup <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb9-144"><a href="#cb9-144"></a><span class="st">"../data/raw/CAINC1__ALL_AREAS_1969_2025.csv"</span>,</span>
+<span id="cb9-145"><a href="#cb9-145"></a>  <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">"c"</span>),</span>
+<span id="cb9-146"><a href="#cb9-146"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
+<span id="cb9-147"><a href="#cb9-147"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb9-148"><a href="#cb9-148"></a>  <span class="fu">filter</span>(</span>
+<span id="cb9-149"><a href="#cb9-149"></a>    LineCode <span class="sc">==</span> <span class="st">"3"</span>,</span>
+<span id="cb9-150"><a href="#cb9-150"></a>    <span class="fu">nchar</span>(GeoFIPS) <span class="sc">==</span> <span class="dv">5</span>,</span>
+<span id="cb9-151"><a href="#cb9-151"></a>    <span class="fu">str_ends</span>(GeoFIPS, <span class="st">"000"</span>),</span>
+<span id="cb9-152"><a href="#cb9-152"></a>    GeoFIPS <span class="sc">!=</span> <span class="st">"00000"</span>,</span>
+<span id="cb9-153"><a href="#cb9-153"></a>    <span class="fu">str_detect</span>(GeoFIPS, <span class="st">"^[0-5]"</span>)</span>
+<span id="cb9-154"><a href="#cb9-154"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb9-155"><a href="#cb9-155"></a>  <span class="fu">transmute</span>(<span class="at">FIPS =</span> <span class="fu">str_sub</span>(GeoFIPS, <span class="dv">1</span>, <span class="dv">2</span>), <span class="at">state =</span> GeoName)</span>
+<span id="cb9-156"><a href="#cb9-156"></a><span class="in">```</span></span>
+<span id="cb9-157"><a href="#cb9-157"></a></span>
+<span id="cb9-158"><a href="#cb9-158"></a></span>
+<span id="cb9-161"><a href="#cb9-161"></a><span class="in">```{r}</span></span>
+<span id="cb9-162"><a href="#cb9-162"></a><span class="co">#| label: fig-worry-jobsat-average</span></span>
+<span id="cb9-163"><a href="#cb9-163"></a><span class="co">#| fig-cap: "Financial worry and job satisfaction averaged over 2010-2023, one point per state. The line is a linear fit."</span></span>
+<span id="cb9-164"><a href="#cb9-164"></a></span>
+<span id="cb9-165"><a href="#cb9-165"></a>flourishing_clean <span class="sc">|&gt;</span></span>
+<span id="cb9-166"><a href="#cb9-166"></a>  <span class="fu">filter</span>(variable <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"finworry"</span>, <span class="st">"jobsat"</span>), <span class="sc">!</span><span class="fu">is.na</span>(FIPS)) <span class="sc">|&gt;</span></span>
+<span id="cb9-167"><a href="#cb9-167"></a>  <span class="fu">group_by</span>(FIPS, variable) <span class="sc">|&gt;</span></span>
+<span id="cb9-168"><a href="#cb9-168"></a>  <span class="fu">summarise</span>(<span class="at">mean_stat =</span> <span class="fu">mean</span>(stat, <span class="at">na.rm =</span> <span class="cn">TRUE</span>), <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-169"><a href="#cb9-169"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> variable, <span class="at">values_from =</span> mean_stat) <span class="sc">|&gt;</span></span>
+<span id="cb9-170"><a href="#cb9-170"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> finworry, <span class="at">y =</span> jobsat)) <span class="sc">+</span></span>
+<span id="cb9-171"><a href="#cb9-171"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb9-172"><a href="#cb9-172"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">formula =</span> y <span class="sc">~</span> x, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"#2c7fb8"</span>) <span class="sc">+</span></span>
+<span id="cb9-173"><a href="#cb9-173"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-174"><a href="#cb9-174"></a>    <span class="at">x =</span> <span class="st">"Financial worry (2010-2023 average)"</span>,</span>
+<span id="cb9-175"><a href="#cb9-175"></a>    <span class="at">y =</span> <span class="st">"Job satisfaction (2010-2023 average)"</span></span>
+<span id="cb9-176"><a href="#cb9-176"></a>  )</span>
+<span id="cb9-177"><a href="#cb9-177"></a><span class="in">```</span></span>
+<span id="cb9-178"><a href="#cb9-178"></a></span>
+<span id="cb9-179"><a href="#cb9-179"></a></span>
+<span id="cb9-180"><a href="#cb9-180"></a><span class="fu">### How Much Do States Differ?</span></span>
+<span id="cb9-181"><a href="#cb9-181"></a></span>
+<span id="cb9-182"><a href="#cb9-182"></a>The same 2023 scores, sorted, show how far apart the states actually are.</span>
+<span id="cb9-183"><a href="#cb9-183"></a></span>
+<span id="cb9-186"><a href="#cb9-186"></a><span class="in">```{r}</span></span>
+<span id="cb9-187"><a href="#cb9-187"></a><span class="co">#| label: ranked-state-plot</span></span>
+<span id="cb9-188"><a href="#cb9-188"></a></span>
+<span id="cb9-189"><a href="#cb9-189"></a><span class="co"># Both dimensions need the identical sorted dot plot, so the plotting is</span></span>
+<span id="cb9-190"><a href="#cb9-190"></a><span class="co"># written once and called twice; only the dimension and its axis label change.</span></span>
+<span id="cb9-191"><a href="#cb9-191"></a>ranked_state_plot <span class="ot">&lt;-</span> <span class="cf">function</span>(data, dimension, axis_label) {</span>
+<span id="cb9-192"><a href="#cb9-192"></a>  data <span class="sc">|&gt;</span></span>
+<span id="cb9-193"><a href="#cb9-193"></a>    <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2023</span>, variable <span class="sc">==</span> dimension) <span class="sc">|&gt;</span></span>
+<span id="cb9-194"><a href="#cb9-194"></a>    <span class="fu">inner_join</span>(state_lookup, <span class="at">by =</span> <span class="st">"FIPS"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-195"><a href="#cb9-195"></a>    <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> stat, <span class="at">y =</span> <span class="fu">fct_reorder</span>(state, stat))) <span class="sc">+</span></span>
+<span id="cb9-196"><a href="#cb9-196"></a>    <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="dv">0</span>, <span class="at">xend =</span> stat, <span class="at">yend =</span> state), <span class="at">color =</span> <span class="st">"grey75"</span>) <span class="sc">+</span></span>
+<span id="cb9-197"><a href="#cb9-197"></a>    <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb9-198"><a href="#cb9-198"></a>    <span class="fu">labs</span>(<span class="at">x =</span> axis_label, <span class="at">y =</span> <span class="cn">NULL</span>)</span>
+<span id="cb9-199"><a href="#cb9-199"></a>}</span>
+<span id="cb9-200"><a href="#cb9-200"></a><span class="in">```</span></span>
+<span id="cb9-201"><a href="#cb9-201"></a></span>
+<span id="cb9-204"><a href="#cb9-204"></a><span class="in">```{r}</span></span>
+<span id="cb9-205"><a href="#cb9-205"></a><span class="co">#| label: fig-state-spread</span></span>
+<span id="cb9-206"><a href="#cb9-206"></a><span class="co">#| fig-cap: "Financial worry score by state, 2023. Each dot is one state's annual score."</span></span>
+<span id="cb9-207"><a href="#cb9-207"></a><span class="co">#| fig-height: 9</span></span>
+<span id="cb9-208"><a href="#cb9-208"></a></span>
+<span id="cb9-209"><a href="#cb9-209"></a><span class="fu">ranked_state_plot</span>(flourishing_clean, <span class="st">"finworry"</span>, <span class="st">"Financial worry score (2023)"</span>)</span>
+<span id="cb9-210"><a href="#cb9-210"></a><span class="in">```</span></span>
+<span id="cb9-211"><a href="#cb9-211"></a></span>
+<span id="cb9-212"><a href="#cb9-212"></a>The spread runs from Alaska (-0.04) to Oregon (0.51) against a national mean of 0.22, and Oregon sits about **four standard deviations** above that mean. That gap is worth treating with suspicion rather than as a headline: Oregon's 2023 score rests on half a year of tweets, and its own history swings from -0.60 in 2016 to +0.32 in 2019.</span>
+<span id="cb9-213"><a href="#cb9-213"></a></span>
+<span id="cb9-216"><a href="#cb9-216"></a><span class="in">```{r}</span></span>
+<span id="cb9-217"><a href="#cb9-217"></a><span class="co">#| label: fig-state-spread-jobsat</span></span>
+<span id="cb9-218"><a href="#cb9-218"></a><span class="co">#| fig-cap: "Job satisfaction score by state, 2023. Each dot is one state's annual score."</span></span>
+<span id="cb9-219"><a href="#cb9-219"></a><span class="co">#| fig-height: 9</span></span>
+<span id="cb9-220"><a href="#cb9-220"></a></span>
+<span id="cb9-221"><a href="#cb9-221"></a><span class="fu">ranked_state_plot</span>(flourishing_clean, <span class="st">"jobsat"</span>, <span class="st">"Job satisfaction score (2023)"</span>)</span>
+<span id="cb9-222"><a href="#cb9-222"></a><span class="in">```</span></span>
+<span id="cb9-223"><a href="#cb9-223"></a></span>
+<span id="cb9-224"><a href="#cb9-224"></a>Job satisfaction has no comparable outlier. The dots step down evenly from Vermont (0.61) to California (0.15), with no single state pulled away from the pack, which is why its map read as a smooth gradient while the worry map read as flat with one dark state.</span>
+<span id="cb9-225"><a href="#cb9-225"></a></span>
+<span id="cb9-226"><a href="#cb9-226"></a><span class="fu">## Income Data</span></span>
+<span id="cb9-227"><a href="#cb9-227"></a></span>
+<span id="cb9-228"><a href="#cb9-228"></a>The second source is per capita personal income by state. It is used here as a way to explain why states differ, not as an outcome.</span>
+<span id="cb9-229"><a href="#cb9-229"></a></span>
+<span id="cb9-230"><a href="#cb9-230"></a>The two questions this section works toward:</span>
+<span id="cb9-231"><a href="#cb9-231"></a></span>
+<span id="cb9-232"><a href="#cb9-232"></a><span class="ss">1. </span>Do <span class="in">`finworry`</span> and <span class="in">`jobsat`</span> move together across states?</span>
+<span id="cb9-233"><a href="#cb9-233"></a><span class="ss">2. </span>Can the variation in the “salience" and "scoring" of these dimensions in 2023 be predicted by variation in state-level income per capita that same year?</span>
+<span id="cb9-234"><a href="#cb9-234"></a></span>
+<span id="cb9-235"><a href="#cb9-235"></a><span class="fu">### Import Income</span></span>
+<span id="cb9-236"><a href="#cb9-236"></a></span>
+<span id="cb9-237"><a href="#cb9-237"></a>Read the BEA table and keep one income value per state.</span>
+<span id="cb9-238"><a href="#cb9-238"></a></span>
+<span id="cb9-241"><a href="#cb9-241"></a><span class="in">```{r}</span></span>
+<span id="cb9-242"><a href="#cb9-242"></a><span class="co">#| label: import-income</span></span>
+<span id="cb9-243"><a href="#cb9-243"></a><span class="co">#| warning: false</span></span>
+<span id="cb9-244"><a href="#cb9-244"></a></span>
+<span id="cb9-245"><a href="#cb9-245"></a><span class="co"># BEA ships this as a zipped csv with four footnote lines at the end, so every column is read as text and converted afterwards; otherwise the footnotes break the column types. Those four lines also raise a harmless parse warning, which is muted above.</span></span>
+<span id="cb9-246"><a href="#cb9-246"></a></span>
+<span id="cb9-247"><a href="#cb9-247"></a>INCOME_PATH <span class="ot">&lt;-</span> <span class="st">"../data/raw/CAINC1__ALL_AREAS_1969_2025.csv"</span></span>
+<span id="cb9-248"><a href="#cb9-248"></a></span>
+<span id="cb9-249"><a href="#cb9-249"></a><span class="co"># LineCode 3 is per capita personal income. State rows are five-digit codes ending in "000"; "00000" is the national total and codes starting with 6 or 7 are territories, so those are removed. The first two digits are already the state FIPS used by the flourishing data, so no name matching is needed.</span></span>
+<span id="cb9-250"><a href="#cb9-250"></a>income <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(INCOME_PATH, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">"c"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-251"><a href="#cb9-251"></a>  <span class="fu">filter</span>(</span>
+<span id="cb9-252"><a href="#cb9-252"></a>    LineCode <span class="sc">==</span> <span class="st">"3"</span>,</span>
+<span id="cb9-253"><a href="#cb9-253"></a>    <span class="fu">nchar</span>(GeoFIPS) <span class="sc">==</span> <span class="dv">5</span>,</span>
+<span id="cb9-254"><a href="#cb9-254"></a>    <span class="fu">str_ends</span>(GeoFIPS, <span class="st">"000"</span>),</span>
+<span id="cb9-255"><a href="#cb9-255"></a>    GeoFIPS <span class="sc">!=</span> <span class="st">"00000"</span>,</span>
+<span id="cb9-256"><a href="#cb9-256"></a>    <span class="fu">str_detect</span>(GeoFIPS, <span class="st">"^[0-5]"</span>)</span>
+<span id="cb9-257"><a href="#cb9-257"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb9-258"><a href="#cb9-258"></a>  <span class="fu">transmute</span>(<span class="at">FIPS =</span> <span class="fu">str_sub</span>(GeoFIPS, <span class="dv">1</span>, <span class="dv">2</span>), <span class="at">pcpi =</span> <span class="fu">as.numeric</span>(<span class="st">`</span><span class="at">2023</span><span class="st">`</span>))</span>
+<span id="cb9-259"><a href="#cb9-259"></a><span class="in">```</span></span>
+<span id="cb9-260"><a href="#cb9-260"></a></span>
+<span id="cb9-261"><a href="#cb9-261"></a><span class="fu">### Check Income</span></span>
+<span id="cb9-262"><a href="#cb9-262"></a></span>
+<span id="cb9-263"><a href="#cb9-263"></a>Confirm one row per state and a plausible income range.</span>
+<span id="cb9-264"><a href="#cb9-264"></a></span>
+<span id="cb9-267"><a href="#cb9-267"></a><span class="in">```{r}</span></span>
+<span id="cb9-268"><a href="#cb9-268"></a><span class="co">#| label: check-income</span></span>
+<span id="cb9-269"><a href="#cb9-269"></a></span>
+<span id="cb9-270"><a href="#cb9-270"></a><span class="co"># 51 rows means 50 states plus DC; the range should run from roughly $50k to roughly $107k for 2023.</span></span>
+<span id="cb9-271"><a href="#cb9-271"></a><span class="fu">nrow</span>(income)</span>
+<span id="cb9-272"><a href="#cb9-272"></a><span class="fu">range</span>(income<span class="sc">$</span>pcpi)</span>
+<span id="cb9-273"><a href="#cb9-273"></a><span class="in">```</span></span>
+<span id="cb9-274"><a href="#cb9-274"></a></span>
+<span id="cb9-275"><a href="#cb9-275"></a></span>
+<span id="cb9-276"><a href="#cb9-276"></a><span class="fu">### Build the State Table</span></span>
+<span id="cb9-277"><a href="#cb9-277"></a></span>
+<span id="cb9-278"><a href="#cb9-278"></a>The wider check below needs one row per state, so the long table is reshaped</span>
+<span id="cb9-279"><a href="#cb9-279"></a>once.</span>
+<span id="cb9-280"><a href="#cb9-280"></a></span>
+<span id="cb9-283"><a href="#cb9-283"></a><span class="in">```{r}</span></span>
+<span id="cb9-284"><a href="#cb9-284"></a><span class="co">#| label: state-scores</span></span>
+<span id="cb9-285"><a href="#cb9-285"></a></span>
+<span id="cb9-286"><a href="#cb9-286"></a>state_scores <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
+<span id="cb9-287"><a href="#cb9-287"></a>  data <span class="sc">|&gt;</span></span>
+<span id="cb9-288"><a href="#cb9-288"></a>    <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(FIPS)) <span class="sc">|&gt;</span></span>
+<span id="cb9-289"><a href="#cb9-289"></a>    <span class="fu">group_by</span>(FIPS, variable) <span class="sc">|&gt;</span></span>
+<span id="cb9-290"><a href="#cb9-290"></a>    <span class="fu">summarise</span>(</span>
+<span id="cb9-291"><a href="#cb9-291"></a>      <span class="at">stat =</span> <span class="fu">mean</span>(stat, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb9-292"><a href="#cb9-292"></a>      <span class="at">salience =</span> <span class="fu">mean</span>(salience, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb9-293"><a href="#cb9-293"></a>      <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb9-294"><a href="#cb9-294"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb9-295"><a href="#cb9-295"></a>    <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> variable, <span class="at">values_from =</span> <span class="fu">c</span>(stat, salience))</span>
+<span id="cb9-296"><a href="#cb9-296"></a>}</span>
+<span id="cb9-297"><a href="#cb9-297"></a><span class="in">```</span></span>
+<span id="cb9-298"><a href="#cb9-298"></a></span>
+<span id="cb9-301"><a href="#cb9-301"></a><span class="in">```{r}</span></span>
+<span id="cb9-302"><a href="#cb9-302"></a><span class="co">#| label: build-state-panel</span></span>
+<span id="cb9-303"><a href="#cb9-303"></a></span>
+<span id="cb9-304"><a href="#cb9-304"></a><span class="co"># The 2014-2023 average shrinks the year-to-year noise that dominates a single state-year score, so the wider check runs on the average rather than on one year that may not represent the state.</span></span>
+<span id="cb9-305"><a href="#cb9-305"></a>state_avg <span class="ot">&lt;-</span> flourishing_clean <span class="sc">|&gt;</span></span>
+<span id="cb9-306"><a href="#cb9-306"></a>  <span class="fu">filter</span>(year <span class="sc">&gt;=</span> <span class="dv">2014</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-307"><a href="#cb9-307"></a>  <span class="fu">state_scores</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-308"><a href="#cb9-308"></a>  <span class="fu">inner_join</span>(income, <span class="at">by =</span> <span class="st">"FIPS"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-309"><a href="#cb9-309"></a>  <span class="fu">inner_join</span>(state_lookup, <span class="at">by =</span> <span class="st">"FIPS"</span>)</span>
+<span id="cb9-310"><a href="#cb9-310"></a><span class="in">```</span></span>
+<span id="cb9-311"><a href="#cb9-311"></a></span>
+<span id="cb9-312"><a href="#cb9-312"></a><span class="fu">### Salience and Income</span></span>
+<span id="cb9-313"><a href="#cb9-313"></a></span>
+<span id="cb9-314"><a href="#cb9-314"></a>Salience is the share of tweets that express a dimension, so it measures how</span>
+<span id="cb9-315"><a href="#cb9-315"></a>often people bring it up rather than how positive they sound.</span>
+<span id="cb9-316"><a href="#cb9-316"></a></span>
+<span id="cb9-319"><a href="#cb9-319"></a><span class="in">```{r}</span></span>
+<span id="cb9-320"><a href="#cb9-320"></a><span class="co">#| label: fig-salience-income</span></span>
+<span id="cb9-321"><a href="#cb9-321"></a><span class="co">#| fig-cap: "Salience of financial worry and job satisfaction against per capita personal income, 2023. Each point is one state."</span></span>
+<span id="cb9-322"><a href="#cb9-322"></a></span>
+<span id="cb9-323"><a href="#cb9-323"></a>flourishing_clean <span class="sc">|&gt;</span></span>
+<span id="cb9-324"><a href="#cb9-324"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2023</span>, variable <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"finworry"</span>, <span class="st">"jobsat"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-325"><a href="#cb9-325"></a>  <span class="fu">inner_join</span>(income, <span class="at">by =</span> <span class="st">"FIPS"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-326"><a href="#cb9-326"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> pcpi <span class="sc">/</span> <span class="dv">1000</span>, <span class="at">y =</span> salience)) <span class="sc">+</span></span>
+<span id="cb9-327"><a href="#cb9-327"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb9-328"><a href="#cb9-328"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">formula =</span> y <span class="sc">~</span> x, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"#2c7fb8"</span>) <span class="sc">+</span></span>
+<span id="cb9-329"><a href="#cb9-329"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> variable, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb9-330"><a href="#cb9-330"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Per capita personal income (2023, thousands of USD)"</span>, <span class="at">y =</span> <span class="st">"Salience"</span>)</span>
+<span id="cb9-331"><a href="#cb9-331"></a><span class="in">```</span></span>
+<span id="cb9-332"><a href="#cb9-332"></a></span>
+<span id="cb9-333"><a href="#cb9-333"></a>The two dimensions behave differently. Financial worry is mentioned **more**</span>
+<span id="cb9-334"><a href="#cb9-334"></a>often in richer states (r = 0.46), while job satisfaction shows no gradient at</span>
+<span id="cb9-335"><a href="#cb9-335"></a>all (r = -0.06). What income moves is how often these topics come up.</span>
+<span id="cb9-336"><a href="#cb9-336"></a></span>
+<span id="cb9-337"><a href="#cb9-337"></a><span class="fu">### Score and Income</span></span>
+<span id="cb9-338"><a href="#cb9-338"></a></span>
+<span id="cb9-339"><a href="#cb9-339"></a>The score is the other half of the pair: the average tone of the tweets that</span>
+<span id="cb9-340"><a href="#cb9-340"></a>mention a dimension, not how often it is mentioned.</span>
+<span id="cb9-341"><a href="#cb9-341"></a></span>
+<span id="cb9-344"><a href="#cb9-344"></a><span class="in">```{r}</span></span>
+<span id="cb9-345"><a href="#cb9-345"></a><span class="co">#| label: fig-stat-income</span></span>
+<span id="cb9-346"><a href="#cb9-346"></a><span class="co">#| fig-cap: "Financial worry and job satisfaction scores against per capita personal income, 2023. Each point is one state; the y-axis is free within each panel."</span></span>
+<span id="cb9-347"><a href="#cb9-347"></a></span>
+<span id="cb9-348"><a href="#cb9-348"></a>flourishing_clean <span class="sc">|&gt;</span></span>
+<span id="cb9-349"><a href="#cb9-349"></a>  <span class="fu">filter</span>(year <span class="sc">==</span> <span class="dv">2023</span>, variable <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"finworry"</span>, <span class="st">"jobsat"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-350"><a href="#cb9-350"></a>  <span class="fu">inner_join</span>(income, <span class="at">by =</span> <span class="st">"FIPS"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-351"><a href="#cb9-351"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> pcpi <span class="sc">/</span> <span class="dv">1000</span>, <span class="at">y =</span> stat)) <span class="sc">+</span></span>
+<span id="cb9-352"><a href="#cb9-352"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.6</span>) <span class="sc">+</span></span>
+<span id="cb9-353"><a href="#cb9-353"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">formula =</span> y <span class="sc">~</span> x, <span class="at">se =</span> <span class="cn">FALSE</span>, <span class="at">color =</span> <span class="st">"#2c7fb8"</span>) <span class="sc">+</span></span>
+<span id="cb9-354"><a href="#cb9-354"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> variable, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb9-355"><a href="#cb9-355"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Per capita personal income (2023, thousands of USD)"</span>, <span class="at">y =</span> <span class="st">"Score"</span>)</span>
+<span id="cb9-356"><a href="#cb9-356"></a><span class="in">```</span></span>
+<span id="cb9-357"><a href="#cb9-357"></a></span>
+<span id="cb9-358"><a href="#cb9-358"></a></span>
+<span id="cb9-359"><a href="#cb9-359"></a><span class="fu">## References</span></span>
+<span id="cb9-360"><a href="#cb9-360"></a></span>
+<span id="cb9-361"><a href="#cb9-361"></a><span class="ss">- </span>Iacus, S. M., Jain, D., Nasuto, A., Porro, G., Carammia, M., &amp; Vezzulli, A. (2025). *The Human Flourishing Geographic Index: A County-Level Dataset for the United States, 2013-2023.* arXiv:2511.03915.<span class="ot">&lt;https://arxiv.org/abs/2511.03915&gt;</span></span>
+<span id="cb9-362"><a href="#cb9-362"></a><span class="ss">- </span>Iacus, S. M., Jain, D., Nasuto, A., Porro, G., Carammia, M., &amp; Vezzulli, A. (2025). *Human Flourishing Geographic Index (USA, 2013-2023)* <span class="co">[</span><span class="ot">Data set</span><span class="co">]</span>, version 3.1. Harvard Dataverse.<span class="ot">&lt;https://doi.org/10.7910/DVN/T39JBY&gt;</span></span>
+<span id="cb9-363"><a href="#cb9-363"></a><span class="ss">- </span>*Flourishing Dimensions Codebook* (<span class="in">`Indicators.md`</span>), Harvard Dataverse,file ID 13094545.<span class="ot">&lt;https://dataverse.harvard.edu/file.xhtml?fileId=13094545&gt;</span></span>
+<span id="cb9-364"><a href="#cb9-364"></a><span class="ss">- </span>U.S. Bureau of Economic Analysis. (2026). *Personal Income by County,Metro, and Other Areas* (CAINC1) <span class="co">[</span><span class="ot">Data set</span><span class="co">]</span>.<span class="ot">&lt;https://apps.bea.gov/regional/zip/CAINC1.zip&gt;</span></span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+
+<div class="cookie-consent-footer"><a href="#" id="open_preferences_center">Cookie Preferences</a></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

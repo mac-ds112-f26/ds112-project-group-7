@@ -4,7 +4,17 @@
     "href": "index.html",
     "title": "Income and Twitter Activity Across U.S. States",
     "section": "",
-    "text": "Motivation\nSocial media has become an important part of people’s daily lives, and Twitter is a mainway to observe online activity across different U.S. states at the same time,. We were interested in whether states with higher income levels also tend to have more Twitter activity per person. We also wanted to explore whether this relationship changes over time and differs across states with different population densities. This project is important because it helps us understand how economic conditions and online activity may be related. It also shows why we should consider differences between states rather than assuming the same relationship exists everywhere.",
+    "text": "Final Presentation Video\nThe following video summarizes our research questions, visualizations, and main findings.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#motivation",
+    "href": "index.html#motivation",
+    "title": "Income and Twitter Activity Across U.S. States",
+    "section": "Motivation",
+    "text": "Motivation\nSocial media has become an important part of people’s daily lives, and Twitter provides a way to observe online activity across different U.S. states.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
@@ -30,31 +40,31 @@
     ]
   },
   {
-    "objectID": "index.html#viz-12research-question-1-how-does-the-relationship-between-per-capita-personal-income-and-tweets-per-capita-across-u.s.-states-vary-from-2013-to-2023",
-    "href": "index.html#viz-12research-question-1-how-does-the-relationship-between-per-capita-personal-income-and-tweets-per-capita-across-u.s.-states-vary-from-2013-to-2023",
+    "objectID": "index.html#rq1-how-does-the-relationship-between-per-capita-personal-income-and-tweets-per-capita-across-u.s.-states-vary-from-2013-to-2023",
+    "href": "index.html#rq1-how-does-the-relationship-between-per-capita-personal-income-and-tweets-per-capita-across-u.s.-states-vary-from-2013-to-2023",
     "title": "Income and Twitter Activity Across U.S. States",
-    "section": "VIZ 1+2/research question 1: How does the relationship between per capita personal income and tweets per capita (across U.S. states) vary from 2013 to 2023?",
-    "text": "VIZ 1+2/research question 1: How does the relationship between per capita personal income and tweets per capita (across U.S. states) vary from 2013 to 2023?\nVisualization 1(2023)\n\n\n\n\n\nRelationship between per capita personal income and tweets per capita across U.S. states in 2023.\n\n\n\n\nData Insight: In 2023, states with higher income per capita also had more tweets per capita. The correlation is 0.53 when DC is included, but only 0.20 without it. This is because DC is an extreme outlier on both measures.There is a positive but unstable relationship between state income per capita and tweet number per capita; it depends heavily on one place that is not even a state. The interesting part is that DC looks like a outlier, One possible reason for this pattern might be DC is the center of the federal government, it has many government workers, journalists, and people involved in politics. These groups may use Twitter more often, which could help explain why DC has both high income and high Twitter activity.\nvisualization 2(2013-2023)\n\n\n\n\n\nRelationship between per capita personal income and tweets per capita across U.S. states from 2013 to 2023. Each panel represents one year, with a fitted linear regression line.\n\n\n\n\nData insight: The scatterplots show a positive relationship between income and tweets per capita in most years from 2013 to 2023. However, the strength of this relationship changes over time. The trend lines are steeper in some years, such as 2014 and 2019, while they are much flatter in 2016, 2017, and 2023. One interesting pattern is that a few states have much higher Twitter activity than the others, which may influence the overall relationship. Most states are grouped close together, especially in later years.",
+    "section": "RQ1: How does the relationship between per capita personal income and tweets per capita (across U.S. states) vary from 2013 to 2023?",
+    "text": "RQ1: How does the relationship between per capita personal income and tweets per capita (across U.S. states) vary from 2013 to 2023?\nVisualization 1(2023)\n\n\n\n\n\nRelationship between per capita personal income and tweets per capita across U.S. states in 2023.\n\n\n\n\nData Insight: In 2023, states with higher income per capita also had more tweets per capita. The correlation is 0.53 when DC is included, but only 0.20 without it. This is because DC is an extreme outlier on both measures.There is a positive but unstable relationship between state income per capita and tweet number per capita; it depends heavily on one place that is not even a state. The interesting part is that DC looks like a outlier, One possible reason for this pattern might be DC is the center of the federal government, it has many government workers, journalists, and people involved in politics. These groups may use Twitter more often, which could help explain why DC has both high income and high Twitter activity.\nvisualization 2(2013-2023)\n\n\n\n\n\nRelationship between per capita personal income and tweets per capita across U.S. states from 2013 to 2023. Each panel represents one year, with a fitted linear regression line.\n\n\n\n\nData insight: The scatterplots show a positive relationship between income and tweets per capita in most years from 2013 to 2023. However, the strength of this relationship changes over time. The trend lines are steeper in some years, such as 2014 and 2019, while they are much flatter in 2016, 2017, and 2023. One interesting pattern is that a few states have much higher Twitter activity than the others, which may influence the overall relationship. Most states are grouped close together, especially in later years.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
   },
   {
-    "objectID": "index.html#viz-34-research-question-2-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-population-densities",
-    "href": "index.html#viz-34-research-question-2-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-population-densities",
+    "objectID": "index.html#rq2-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-population-densities",
+    "href": "index.html#rq2-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-population-densities",
     "title": "Income and Twitter Activity Across U.S. States",
-    "section": "VIZ 3,4 / research question 2 How does the relationship between income and tweets per capita vary across states with different population densities?",
-    "text": "VIZ 3,4 / research question 2 How does the relationship between income and tweets per capita vary across states with different population densities?\nvisualization 3(2023)\n\n\n\n\n\nRelationship between per capita personal income and tweets per capita across U.S. states in 2023, grouped by population density. Each facet represents one density group and includes a fitted linear regression line.\n\n\n\n\nData Insight: We split the states into three density groups (17, 17 and 16 states) and look at the 2023 scatter in each. Low density r = 0.07, medium r = 0.06 — essentially flat. High density r = 0.38, which is clearly positive. The relationship between income and tweet is not universal. It is observed in densely populated states but not in sparse states. One possible reason for this pattern is that high-density states have more urban areas, where income levels and social media activity may be influenced by similar factors. Differences in population composition and Twitter usage could also affect the relationship.\nvisualization 4(2013-2023)\n\n\n\n\n\nAverage annual Pearson correlation between per capita personal income and tweets per capita across low-, medium-, and high-density states from 2013 to 2023.\n\n\n\n\nData Insight: High-density states have the strongest positive average correlation (0.212), followed by low-density states (0.087). Medium-density states have a slightly negative average correlation (−0.044).One possible explanation is that high-density states have more urban areas, where income levels and Twitter activity may be influenced by similar factors. What is interesting is that the relationship does not become stronger as population density increases. Medium-density states actually have the weakest relationship, even compared to low-density states. One possible explanation is that states in the middle group may be more mixed in terms of urban and rural areas.",
+    "section": "RQ2 How does the relationship between income and tweets per capita vary across states with different population densities?",
+    "text": "RQ2 How does the relationship between income and tweets per capita vary across states with different population densities?\nvisualization 3(2023)\n\n\n\n\n\nRelationship between per capita personal income and tweets per capita across U.S. states in 2023, grouped by population density. Each facet represents one density group and includes a fitted linear regression line.\n\n\n\n\nData Insight: We split the states into three density groups (17, 17 and 16 states) and look at the 2023 scatter in each. Low density r = 0.07, medium r = 0.06 — essentially flat. High density r = 0.38, which is clearly positive. The relationship between income and tweet is not universal. It is observed in densely populated states but not in sparse states. One possible reason for this pattern is that high-density states have more urban areas, where income levels and social media activity may be influenced by similar factors. Differences in population composition and Twitter usage could also affect the relationship.\nvisualization 4(2013-2023)\n\n\n\n\n\nAverage annual Pearson correlation between per capita personal income and tweets per capita across low-, medium-, and high-density states from 2013 to 2023.\n\n\n\n\nData Insight: High-density states have the strongest positive average correlation (0.212), followed by low-density states (0.087). Medium-density states have a slightly negative average correlation (−0.044).One possible explanation is that high-density states have more urban areas, where income levels and Twitter activity may be influenced by similar factors. What is interesting is that the relationship does not become stronger as population density increases. Medium-density states actually have the weakest relationship, even compared to low-density states. One possible explanation is that states in the middle group may be more mixed in terms of urban and rural areas.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
   },
   {
-    "objectID": "index.html#visualization-5research-question-3-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-income-growth-rate-high-vs-low",
-    "href": "index.html#visualization-5research-question-3-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-income-growth-rate-high-vs-low",
+    "objectID": "index.html#rq3-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-income-growth-rate-high-vs-low",
+    "href": "index.html#rq3-how-does-the-relationship-between-income-and-tweets-per-capita-vary-across-states-with-different-income-growth-rate-high-vs-low",
     "title": "Income and Twitter Activity Across U.S. States",
-    "section": "visualization 5/research question 3 How does the relationship between income and tweets per capita vary across states with different Income Growth rate? (high vs low)",
-    "text": "visualization 5/research question 3 How does the relationship between income and tweets per capita vary across states with different Income Growth rate? (high vs low)\n\n\n\n\n\nRelationship between income and tweets per capita in 2023, grouped by income growth from 2013 to 2023. Each point represents one U.S. state. Washington, D.C. is excluded.\n\n\n\n\nData Insight Stronger correlation between income and tweets per capita is observed in states with slow income growth (0.37) than in states with fast income growth (0.09). One possible explanation is that states with different income growth rates may also differ geographically. These differences could affect both income levels and Twitter activity. Basically differences in population composition and social media usage patterns may help explain why the income–tweet relationship is stronger in slow-growth states.In slow-growing states, tweet use may vary with income, while in fast-growing states tweet use may already be common across income groups.",
+    "section": "RQ3 How does the relationship between income and tweets per capita vary across states with different Income Growth rate? (high vs low)",
+    "text": "RQ3 How does the relationship between income and tweets per capita vary across states with different Income Growth rate? (high vs low)\n\n\n\n\n\nRelationship between income and tweets per capita in 2023, grouped by income growth from 2013 to 2023. Each point represents one U.S. state. Washington, D.C. is excluded.\n\n\n\n\nData Insight Stronger correlation between income and tweets per capita is observed in states with slow income growth (0.37) than in states with fast income growth (0.09). One possible explanation is that states with different income growth rates may also differ geographically. These differences could affect both income levels and Twitter activity. Basically differences in population composition and social media usage patterns may help explain why the income–tweet relationship is stronger in slow-growth states.In slow-growing states, tweet use may vary with income, while in fast-growing states tweet use may already be common across income groups.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
     ]
@@ -90,13 +100,212 @@
     ]
   },
   {
-    "objectID": "index.html#final-presentation-video",
-    "href": "index.html#final-presentation-video",
-    "title": "Income and Twitter Activity Across U.S. States",
-    "section": "Final Presentation Video",
-    "text": "Final Presentation Video\nThe following video summarizes our research questions, visualizations, and main findings.",
+    "objectID": "eda/eda-Lionel.html",
+    "href": "eda/eda-Lionel.html",
+    "title": "Lione’s EDA",
+    "section": "",
+    "text": "1. Import the Data\nMilestone 4: EDA",
     "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Income and Twitter Activity Across U.S. States</span>"
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lione's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-Lionel.html#basic-data-exploration",
+    "href": "eda/eda-Lionel.html#basic-data-exploration",
+    "title": "Lione’s EDA",
+    "section": "2. Basic Data Exploration",
+    "text": "2. Basic Data Exploration\n2.1 Data Structure\n\n\n[1] 50938     9\n\n\n# A tibble: 6 × 9\n  variable    stat stat_se salience ntweets validtweets natweets FIPS   year\n  &lt;chr&gt;      &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;\n1 posfunct      NA      NA    0           2           0        2 20     2010\n2 vitality       1       0    0.286       7           2        5 04     2011\n3 lovedgod      NA      NA    0           2           0        2 31     2011\n4 migmoodPos    NA      NA    0           6           0        6 37     2011\n5 altruism      NA      NA    0           5           0        5 51     2011\n6 loneliness    NA      NA    0           1           0        1 23     2011\n\n\n\n\nRows: 50,938\nColumns: 9\n$ variable    &lt;chr&gt; \"posfunct\", \"vitality\", \"lovedgod\", \"migmoodPos\", \"altruis…\n$ stat        &lt;dbl&gt; NA, 1.000000000, NA, NA, NA, NA, -1.000000000, NA, 1.00000…\n$ stat_se     &lt;dbl&gt; NA, 0.0000000, NA, NA, NA, NA, NA, NA, 0.0000000, 0.453944…\n$ salience    &lt;dbl&gt; 0.000000e+00, 2.857143e-01, 0.000000e+00, 0.000000e+00, 0.…\n$ ntweets     &lt;dbl&gt; 2, 7, 2, 6, 5, 1, 2, 25464, 20984, 40175, 40175, 102734, 4…\n$ validtweets &lt;dbl&gt; 0, 2, 0, 0, 0, 0, 1, 0, 20984, 34471, 3413, 28319, 2528, 3…\n$ natweets    &lt;dbl&gt; 2, 5, 2, 6, 5, 1, 1, 25464, 0, 5704, 36762, 74415, 2137, 7…\n$ FIPS        &lt;chr&gt; \"20\", \"04\", \"31\", \"37\", \"51\", \"23\", \"21\", \"08\", \"41\", \"27\"…\n$ year        &lt;dbl&gt; 2010, 2011, 2011, 2011, 2011, 2011, 2011, 2012, 2012, 2012…\n\n\n   variable              stat            stat_se          salience      \n Length:50938       Min.   :-1.0000   Min.   :0.0000   Min.   :0.00000  \n Class :character   1st Qu.: 0.1827   1st Qu.:0.0000   1st Qu.:0.03092  \n Mode  :character   Median : 0.6127   Median :0.1302   Median :0.22913  \n                    Mean   : 0.5490   Mean   :0.1976   Mean   :0.43975  \n                    3rd Qu.: 1.0000   3rd Qu.:0.3056   3rd Qu.:1.00000  \n                    Max.   : 1.0000   Max.   :1.4142   Max.   :1.00000  \n                    NA's   :1983      NA's   :3542                      \n    ntweets          validtweets          natweets            FIPS          \n Min.   :       1   Min.   :       0   Min.   :       0   Length:50938      \n 1st Qu.:     269   1st Qu.:     129   1st Qu.:       0   Class :character  \n Median :  387606   Median :   13479   Median :  154094   Mode  :character  \n Mean   : 2823984   Mean   :  695867   Mean   : 2128117                     \n 3rd Qu.: 2622043   3rd Qu.:  270458   3rd Qu.: 1716134                     \n Max.   :99563884   Max.   :99563884   Max.   :99562720                     \n                                                                            \n      year     \n Min.   :2010  \n 1st Qu.:2014  \n Median :2017  \n Mean   :2017  \n 3rd Qu.:2020  \n Max.   :2023  \n               \n\n\nThe dataset includes 50,938 observations and nine variables, covering the years from 2010 to 2023. The main quantitative variable, stat, ranges from -1 to 1, with a mean of 0.5490 and a median of 0.6127.the mean number of tweets is much higher than the median, suggesting that the distribution of tweet counts may be right-skewed. There are 1,983 missing values in stat and 3,542 missing values in stat_se.\n2.2 Explore the Variables\n\n\n# A tibble: 81 × 2\n   variable       n\n   &lt;chr&gt;      &lt;int&gt;\n 1 afterlife    673\n 2 altruism     673\n 3 anxiety      673\n 4 balance      673\n 5 believegod   673\n 6 belonging    673\n 7 charity      673\n 8 corruption   673\n 9 delaygrat    673\n10 depression   673\n# ℹ 71 more rows\n\n\n\n\n# A tibble: 14 × 2\n    year     n\n   &lt;dbl&gt; &lt;int&gt;\n 1  2010  1100\n 2  2011  2203\n 3  2012  3307\n 4  2013  4163\n 5  2014  4109\n 6  2015  4028\n 7  2016  3656\n 8  2017  3739\n 9  2018  4099\n10  2019  4120\n11  2020  4120\n12  2021  4119\n13  2022  4106\n14  2023  4069",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lione's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-Lionel.html#data-cleaning-and-distribution",
+    "href": "eda/eda-Lionel.html#data-cleaning-and-distribution",
+    "title": "Lione’s EDA",
+    "section": "3. Data Cleaning and Distribution",
+    "text": "3. Data Cleaning and Distribution\n3.1 Select Relevant Variables\n\n\n# A tibble: 6 × 9\n  variable      stat stat_se salience  ntweets validtweets natweets FIPS   year\n  &lt;chr&gt;        &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;       &lt;dbl&gt;    &lt;dbl&gt; &lt;chr&gt; &lt;dbl&gt;\n1 finworry  0.0333     0.627   0.102    139335       14210   125125 42     2012\n2 jobsat    0.930      0.134   0.182    401974       73320   328654 22     2016\n3 finworry -0.223      0.261   0.127  32337912     4095014 28242898 06     2015\n4 jobsat   NA         NA       0            12           0       12 22     2011\n5 finworry  1         NA       0.5           2           1        1 45     2011\n6 finworry  0.000836   0.671   0.0996   156115       15553   140562 13     2012\n\n\n3.2 Clean the Data\n\n\n[1] 1269    9\n\n\n   variable              stat              stat_se          salience      \n Length:1269        Min.   :-1.000000   Min.   :0.0000   Min.   :0.02512  \n Class :character   1st Qu.:-0.007855   1st Qu.:0.1713   1st Qu.:0.05566  \n Mode  :character   Median : 0.166205   Median :0.2611   Median :0.10756  \n                    Mean   : 0.189368   Mean   :0.3011   Mean   :0.12886  \n                    3rd Qu.: 0.413512   3rd Qu.:0.3638   3rd Qu.:0.15775  \n                    Max.   : 1.000000   Max.   :1.4142   Max.   :1.00000  \n                                        NA's   :37                        \n    ntweets          validtweets         natweets            FIPS          \n Min.   :       1   Min.   :      1   Min.   :       0   Length:1269       \n 1st Qu.:  338877   1st Qu.:  38723   1st Qu.:  282779   Class :character  \n Median : 1266093   Median : 143365   Median : 1128076   Mode  :character  \n Mean   : 4122017   Mean   : 361297   Mean   : 3760720                     \n 3rd Qu.: 4339696   3rd Qu.: 391637   3rd Qu.: 3866678                     \n Max.   :99563884   Max.   :9794027   Max.   :96952157                     \n                                                                           \n      year     \n Min.   :2010  \n 1st Qu.:2014  \n Median :2017  \n Mean   :2017  \n 3rd Qu.:2020  \n Max.   :2023  \n               \n\n\n3.3 Numerical Summary\n\n\n# A tibble: 2 × 6\n  variable    mean median    sd   min   max\n  &lt;chr&gt;      &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;\n1 finworry -0.0286 0.0542 0.348    -1     1\n2 jobsat    0.416  0.396  0.356    -1     1",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lione's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-Lionel.html#visualization-1-distribution-of-financial-worry-and-job-satisfaction",
+    "href": "eda/eda-Lionel.html#visualization-1-distribution-of-financial-worry-and-job-satisfaction",
+    "title": "Lione’s EDA",
+    "section": "Visualization 1: Distribution of Financial Worry and Job Satisfaction",
+    "text": "Visualization 1: Distribution of Financial Worry and Job Satisfaction\n\n\n\n\n\nDistribution of financial worry and job satisfaction scores across U.S. states.\n\n\n\n\nFrom the boxplots, I found the job satisfaction has a much higher median than financial worry. The median score of job satisfaction is approximately 0.40, the financial worry is around 0.05. Job satisfaction also has a larger interquartile range, suggesting greater variability in the middle 50% of the observations. Both indicators have extreme negative outliers at -1.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lione's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-Lionel.html#visualization-2-happiness-and-loneliness-over-time",
+    "href": "eda/eda-Lionel.html#visualization-2-happiness-and-loneliness-over-time",
+    "title": "Lione’s EDA",
+    "section": "Visualization 2: Happiness and Loneliness Over Time",
+    "text": "Visualization 2: Happiness and Loneliness Over Time\n\n\n\n\n\nAnnual mean financial worry and job satisfaction scores from 2010 to 2023.\n\n\n\n\nThe line graph shows that financial worry and job satisfaction often move in opposite directions over time. The most interesting finding is that job satisfaction increased sharply between 2015 and 2017, while financial worry decreased significantly. After 2017, the difference between the two indicators gradually became smaller. Both indicators remained relatively stable from 2020 to 2023. This makes me wonder whether the unusual changes in 2016 and 2017 were related to economic conditions, political events, or changes in data collection.\nreshaping the Data for only loneliness and happiness\n\n\n# A tibble: 6 × 4\n  FIPS   year  finworry  jobsat\n  &lt;chr&gt; &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;\n1 42     2012  0.0333   -0.0274\n2 22     2016 -0.608     0.930 \n3 06     2015 -0.223     0.557 \n4 13     2012  0.000836  0.0391\n5 28     2022  0.169     0.360 \n6 47     2022  0.160     0.392",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lione's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-Lionel.html#visualization-3-happiness-vs.-loneliness-valid-tweet-counts",
+    "href": "eda/eda-Lionel.html#visualization-3-happiness-vs.-loneliness-valid-tweet-counts",
+    "title": "Lione’s EDA",
+    "section": "Visualization 3: Happiness vs. Loneliness (valid tweet counts)",
+    "text": "Visualization 3: Happiness vs. Loneliness (valid tweet counts)\n\n\n\n\n\nDistribution of valid tweet counts for financial worry and job satisfaction.\n\n\n\n\nFrom the histograms, I found that both financial worry and job satisfaction have right-skewed distributions of valid tweet counts. Most observations have relatively small numbers of valid tweets, while a few observations have extremely large numbers. Financial worry has a much wider distribution of tweet counts than job satisfaction. However, this graph does not explain whether differences in tweet counts are related to the population of each state or whether they affect the reliability of the scores.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lione's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-Lionel.html#visualization-4",
+    "href": "eda/eda-Lionel.html#visualization-4",
+    "title": "Lione’s EDA",
+    "section": "visualization 4",
+    "text": "visualization 4\nreshaping data\n\n\n# A tibble: 6 × 6\n  FIPS   year happiness loneliness finworry  jobsat\n  &lt;chr&gt; &lt;dbl&gt;     &lt;dbl&gt;      &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;\n1 27     2012    0.146       0.233 -0.0119   0.0490\n2 33     2012    0.143       0.343 -0.00945  0.0895\n3 42     2012    0.102       0.283  0.0333  -0.0274\n4 46     2013    0.0908      0.322  0.106   -0.0968\n5 29     2013    0.101       0.308  0.0544  -0.0165\n6 22     2016    0.599      -0.434 -0.608    0.930 \n\n\nGraph\n\n\n\n\n\nRelationship between financial worry and happiness across U.S. states and years.\n\n\n\n\nThe scatterplot shows a clear negative relationship between financial worry and happiness. As financial worry scores increase, happiness scores generally decrease. Most observations follow the overall downward trend, although several extreme observations appear at financial worry scores of -1 and 1. This suggests that financial worry may be associated with lower happiness scores. However, the visualization does not establish a causal relationship between the two variables.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lione's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-Lionel.html#visualization-5",
+    "href": "eda/eda-Lionel.html#visualization-5",
+    "title": "Lione’s EDA",
+    "section": "visualization 5",
+    "text": "visualization 5\n\n\n\n\n\nAnnual average proportions of tweets related to political, economic, and social topics from 2010 to 2023.\n\n\n\n\nThe faceted line graphs show different patterns across economic, political, and social topics. The proportions of tweets related to financial worry and job satisfaction increased significantly in 2016 and 2017. Political voice became more frequently discussed after 2018, while government approval remained relatively low throughout the period. Happiness consistently had the highest proportion of tweets, while loneliness declined noticeably in 2016 and 2017. These findings make me think whether changes in economic conditions are associated with changes in political and economic discussions on Twitter.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lione's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-Lionel.html#visualization-6",
+    "href": "eda/eda-Lionel.html#visualization-6",
+    "title": "Lione’s EDA",
+    "section": "visualization 6",
+    "text": "visualization 6\n\n\n\n\n\nAverage financial worry scores across the contiguous United States from 2010 to 2023.\n\n\n\n\nThe choropleth map shows noticeable geographic differences in average financial worry scores across U.S. states. Oregon has the highest average score, while Kansas has one of the lowest scores. Louisiana, Connecticut, and Kentucky also have relatively high scores. However, there is no clear geographic pattern across the entire country. This makes me wonder whether differences in state-level GDP growth, unemployment rates, population, or other economic conditions could help explain these geographic differences\n\n\n\n\n\nAverage job satisfaction scores across the contiguous United States from 2010 to 2023.\n\n\n\n\n4. Summary Income differences are partially reflected in Twitter posts across U.S. states. Income shows slight relationship with financial worry and only a weak negative relationship with job satisfaction scores. Financial worry and job satisfaction scores are negatively associated across states. Social media discussion topics also change over time, suggesting that income may not be the only relevant factor.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Lione's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/EDA_Hazel.html",
+    "href": "eda/EDA_Hazel.html",
+    "title": "Hazel Chen’s EDA",
+    "section": "",
+    "text": "Packages",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Hazel Chen's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/EDA_Hazel.html#data-source",
+    "href": "eda/EDA_Hazel.html#data-source",
+    "title": "Hazel Chen’s EDA",
+    "section": "Data Source",
+    "text": "Data Source\nThe data are word-embedding based well-being indicators, one row per indicator, state, and year. Income comes from a second, independent source.\n\nFlourishing: Harvard Dataverse, file ID 13094128\nIncome: U.S. Bureau of Economic Analysis, table CAINC1\nLocal copies: data/raw/flourishingStateYear.csv, data/raw/CAINC1__ALL_AREAS_1969_2025.csv\nChecked against the publisher’s MD5: 52726e0396c5b064bf97b513d355ecd2",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Hazel Chen's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/EDA_Hazel.html#import-data",
+    "href": "eda/EDA_Hazel.html#import-data",
+    "title": "Hazel Chen’s EDA",
+    "section": "Import Data",
+    "text": "Import Data\nRead the local csv into flourishing.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Hazel Chen's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/EDA_Hazel.html#check-the-imported-data",
+    "href": "eda/EDA_Hazel.html#check-the-imported-data",
+    "title": "Hazel Chen’s EDA",
+    "section": "Check the Imported Data",
+    "text": "Check the Imported Data\n\nSize\nConfirm how many observations and variables came in.\n\n\n[1] 50938\n\n\n[1] 9\n\n\n\n\nMissing Values\nCount missing values in every column at once, before any later calculation silently drops them.\n\n\n   variable        stat     stat_se    salience     ntweets validtweets \n          0        1983        3542           0           0           0 \n   natweets        FIPS        year \n          0          55           0 \n\n\n\n\nRows Without a State\nCheck which observations carry no FIPS code, since they cannot be used in state-level analysis.\n\n\n# A tibble: 1 × 2\n   year     n\n  &lt;dbl&gt; &lt;int&gt;\n1  2013    55\n\n\n\n\nCoverage by Year\nCheck how many rows each year contributes.\n\n\n# A tibble: 14 × 2\n    year     n\n   &lt;dbl&gt; &lt;int&gt;\n 1  2010  1100\n 2  2011  2203\n 3  2012  3307\n 4  2013  4163\n 5  2014  4109\n 6  2015  4028\n 7  2016  3656\n 8  2017  3739\n 9  2018  4099\n10  2019  4120\n11  2020  4120\n12  2021  4119\n13  2022  4106\n14  2023  4069",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Hazel Chen's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/EDA_Hazel.html#clean",
+    "href": "eda/EDA_Hazel.html#clean",
+    "title": "Hazel Chen’s EDA",
+    "section": "Clean",
+    "text": "Clean\n\nDrop Non-Indicator Rows\nThe “q2_” through “q6_” rows are per-category tweet counts rather than flourishing indicators, so they are removed before any analysis. The table drops from 50,938 to 33,650 rows.\n\n\nRemaining Indicators\nConfirm how many dimensions survive the drop.\n\n\n# A tibble: 50 × 2\n   variable       n\n   &lt;chr&gt;      &lt;int&gt;\n 1 afterlife    673\n 2 altruism     673\n 3 anxiety      673\n 4 balance      673\n 5 believegod   673\n 6 belonging    673\n 7 charity      673\n 8 corruption   673\n 9 delaygrat    673\n10 depression   673\n# ℹ 40 more rows",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Hazel Chen's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/EDA_Hazel.html#exploring-the-flourishing-data",
+    "href": "eda/EDA_Hazel.html#exploring-the-flourishing-data",
+    "title": "Hazel Chen’s EDA",
+    "section": "Exploring the Flourishing Data",
+    "text": "Exploring the Flourishing Data\n\nReadable State Names\nAttach state names so the charts below can be read without a FIPS lookup.\n\n\n\n\n\n\n\n\nFigure 3.1: Financial worry and job satisfaction averaged over 2010-2023, one point per state. The line is a linear fit.\n\n\n\n\n\n\n\nHow Much Do States Differ?\nThe same 2023 scores, sorted, show how far apart the states actually are.\n\n\n\n\n\n\n\n\nFigure 3.2: Financial worry score by state, 2023. Each dot is one state’s annual score.\n\n\n\n\n\nThe spread runs from Alaska (-0.04) to Oregon (0.51) against a national mean of 0.22, and Oregon sits about four standard deviations above that mean. That gap is worth treating with suspicion rather than as a headline: Oregon’s 2023 score rests on half a year of tweets, and its own history swings from -0.60 in 2016 to +0.32 in 2019.\n\n\n\n\n\n\n\n\nFigure 3.3: Job satisfaction score by state, 2023. Each dot is one state’s annual score.\n\n\n\n\n\nJob satisfaction has no comparable outlier. The dots step down evenly from Vermont (0.61) to California (0.15), with no single state pulled away from the pack, which is why its map read as a smooth gradient while the worry map read as flat with one dark state.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Hazel Chen's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/EDA_Hazel.html#income-data",
+    "href": "eda/EDA_Hazel.html#income-data",
+    "title": "Hazel Chen’s EDA",
+    "section": "Income Data",
+    "text": "Income Data\nThe second source is per capita personal income by state. It is used here as a way to explain why states differ, not as an outcome.\nThe two questions this section works toward:\n\nDo finworry and jobsat move together across states?\nCan the variation in the “salience” and “scoring” of these dimensions in 2023 be predicted by variation in state-level income per capita that same year?\n\n\nImport Income\nRead the BEA table and keep one income value per state.\n\n\nCheck Income\nConfirm one row per state and a plausible income range.\n\n\n[1] 51\n\n\n[1]  49698 107332\n\n\n\n\nBuild the State Table\nThe wider check below needs one row per state, so the long table is reshaped once.\n\n\nSalience and Income\nSalience is the share of tweets that express a dimension, so it measures how often people bring it up rather than how positive they sound.\n\n\n\n\n\n\n\n\nFigure 3.4: Salience of financial worry and job satisfaction against per capita personal income, 2023. Each point is one state.\n\n\n\n\n\nThe two dimensions behave differently. Financial worry is mentioned more often in richer states (r = 0.46), while job satisfaction shows no gradient at all (r = -0.06). What income moves is how often these topics come up.\n\n\nScore and Income\nThe score is the other half of the pair: the average tone of the tweets that mention a dimension, not how often it is mentioned.\n\n\n\n\n\n\n\n\nFigure 3.5: Financial worry and job satisfaction scores against per capita personal income, 2023. Each point is one state; the y-axis is free within each panel.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Hazel Chen's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/EDA_Hazel.html#references",
+    "href": "eda/EDA_Hazel.html#references",
+    "title": "Hazel Chen’s EDA",
+    "section": "References",
+    "text": "References\n\nIacus, S. M., Jain, D., Nasuto, A., Porro, G., Carammia, M., & Vezzulli, A. (2025). The Human Flourishing Geographic Index: A County-Level Dataset for the United States, 2013-2023. arXiv:2511.03915.https://arxiv.org/abs/2511.03915\nIacus, S. M., Jain, D., Nasuto, A., Porro, G., Carammia, M., & Vezzulli, A. (2025). Human Flourishing Geographic Index (USA, 2013-2023) [Data set], version 3.1. Harvard Dataverse.https://doi.org/10.7910/DVN/T39JBY\nFlourishing Dimensions Codebook (Indicators.md), Harvard Dataverse,file ID 13094545.https://dataverse.harvard.edu/file.xhtml?fileId=13094545\nU.S. Bureau of Economic Analysis. (2026). Personal Income by County,Metro, and Other Areas (CAINC1) [Data set].https://apps.bea.gov/regional/zip/CAINC1.zip",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Hazel Chen's EDA</span>"
+    ]
+  },
+  {
+    "objectID": "appx/proposal.html",
+    "href": "appx/proposal.html",
+    "title": "Proposal",
+    "section": "",
+    "text": "Title: GDP impacted by Social media?!\nTeam: Hazel, Lionel\nDescription: this project mainly focuses on discovering the relationship between Social media and GDP growth, researching on whether the categories of social media post’s topics also reveal people’s perceptions about the economy.\nResearch question: Is there a relationship between GDP growth and the proportion of political posts on social media platforms (Instagram and Twitter) across U.S. states? Do the topics of social media posts reflect people’s perceptions of economic conditions? How does the relationship between political social media activity and GDP growth vary across states?\nThe reasons/inspirations behind choosing the topic: Social media is becoming an essential part of modern city life and a significant contributor to economic growth. We hope to take a closer look at the relationship between economy and media growth; it can also be interesting to visualise media usage together with other GDP contributors so as to better understand the role social media plays in a country’s economy.\none potential data set that can be used to answer the research questions URL: https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/T39JBY Human Flourishing Geographic Index\ncommunication plan: Communication channel: Wechat + Email Response time: from 9 to 12 during the weekday Meeting time: Every Thursday 6-7pm\nRoles: Point of contact: Hazel Technical lead: Lionel Style lead: Hazel\nConflict solution: Our group would clarify the task division before begin working to make sure everyone is happy with the plan; If we missed a deadline, we would share the responsibility to make up for and split the potential consequences;\nImplementation plan Week 8 weekend: Hazel & Lionel discuss and confirm the final research topic and subtopics to work on. (To check data availability and method practicality) Week 9 Mon-Thur: PM 2: Loading datasets into R-studio + Initial cleaning and data preparation Week 9 Fri-Sun: PM3: Case study Week 10 Mon-Thur: Data Visualisation Week 10: Fri-Sun: PM4: EDA Week 11: Mon-thur: Improve data visualisation & Data analysis Week 11: Fri-Sun: Progress presentation Week 12: Mon-Thur: Organize Data analysis into coherent story Week 12: Fri-Sun: Initial presentation Week 13: Mon-Thur: Address issues reflected in the presentation Week 13: Fri-Sun: Wrap up the Report – complete the request in Deliverables; Double check the webpage presentation Week 14: Mon-Thur: Make presentation video & presentation slides.",
+    "crumbs": [
+      "Project Development",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Proposal</span>"
+    ]
+  },
+  {
+    "objectID": "appx/case-study.html",
+    "href": "appx/case-study.html",
+    "title": "",
+    "section": "",
+    "text": "Code\n\n\n\n\n\nCase Study: Text Analysis of Trump’s Tweets\nArticle Title: Text analysis of Trump’s tweets confirms he writes only the (angrier) Android half\nAuthor: David Robinson\nPublication Date: August 9, 2016\n1. Introduction and Motivation The article talks about the hypothesis that Donald Trump’s tweets from Android and iPhone might have been written by different people. This observation led to the main research question which is “Were the Android and iPhone tweets written by different people?” More specifically, the author wanted to investigate whether Trump personally wrote the Android tweets while his campaign staff managed the iPhone tweets.\n2. Data and Initial Exploration\n\nData Collection and Cleaning\n\nThe author collected tweets from Trump’s Twitter account using the twitteR package in R.\nAfter filtering out other devices, the dataset contained 628 iPhone tweets and 762 Android tweets.\n\nPosting Time (Line Graph)\n\nCompared the percentage of tweets posted at different hours of the day.\nAndroid tweets were more common in the morning, while iPhone tweets were more common in the afternoon and early evening.\n\nManual Retweeting (Bar Chart)\n\nCompared the number of tweets starting with quotation marks on each device.\nAround 210 Android tweets started with quotation marks, compared with only a few iPhone tweets.\nThe author excluded these quoted tweets from later word analysis because they contained text written by other users.\n\nPictures and Links (Bar Chart)\n\nCompared how often tweets from each device contained pictures or links.\niPhone tweets were 38 times as likely to contain a picture or link as Android tweets.\n\nInitial Findings\n\nThe two devices showed clear differences in posting times, retweeting habits, and the use of pictures and links.\nThese differences provided initial evidence that Android and iPhone tweets might have been written by different people.\n\n\n3. Developing the Story Through Deeper Analysis Since the Data exploration seeks to test the hypothesis that the tweets by Trump sent from Android is written by himself whereas those from iphone are not, the deeper analysis focus on seeking for comparative patterns between the tweets from these two different sources to either approve or disapprove this hypothesis.\nStep 1: There is indeed a significant difference between the Formatting of the two tweets from different sources.  - Higher number of retweets from Android tweets compared to iphone tweets - 38 times More pictures from iphone tweets than android tweets\nStep 2: Content Analysis The author started by comparing the word use pattern (frequency of words used) between the two tweet devices - Android tweets use Less tagged words - Android tweets use More “Emotionally charged words”\nStep 3: Sentiment Analysis - To make a more detailed investigation (“Quantify”) of the observation of “more emotionally charged words”, the author - carried out Sentiment analysis on the Content. - Categorize the words used into sentiment categories - Count the number of words from each different categories for both iphone and android tweets - Visualise the percentage increase of words contained under each category in Android tweets compared to that from iphone - Finding: Trump’s Android account uses about 40-80% more words related to disgust, sadness, fear, anger, and other “negative” sentiments than the iPhone account does. (The positive emotions weren’t different to a statistically significant extent).\nStep 4: Closer analysis on the word use - Inspired by the previous step, the author explored which words drove the difference in sentiment, they compared between - the number of words in the different categories. - Finding: it can be confirmed that lots of words annotated as negative sentiments are more common in Android tweets than iPhone tweets.\n4. Visualization and Storytelling Techniques\nVisualization Choices - Line graphs compare posting times between Android and iPhone. - Bar charts show differences in retweeting behavior, pictures and links, and word usage. - A plot with 95% confidence intervals shows sentiment differences and the uncertainty of the estimates. - Faceted bar charts highlight specific words associated with different emotions.\nLogical Progression - The author starts with simple comparisons of tweeting behavior before moving into more detailed word and sentiment analysis. - Each visualization builds on the previous findings and provides more evidence for the original hypothesis.This makes the story easy to follow without introducing complicated statistical analysis too early.\n5. Conclusion and Limitations\n- Conclusion: Android tweets and iPhone tweets are likely to be created by different authors Android tweets are most likely to be posted by Trump himself whereas the iPhone tweets are most likely to be posted by his assistant\n- Limitation: There are exception cases in which the posts from iPhone use words and punctuations similar to those from Android device. It is unclear whether these posts are tweeted by Trump himself or by another author imitating his tone.\n6. What We Learned About Data Storytelling\n- Storytelling Storytelling is a process of gradually developing and making extension from the originally proposed question to form a coherent and meaningful narration. It is important to consider the social significance of the data story telling Robinson connected his statistical findings to a broader human-interest story. Instead of ending with the observation that Android tweets were more negative, he raised questions about the possible involvement of campaign staff members in writing Trump’s tweets. This transition from numerical patterns to human behavior made the analysis more engaging and meaningful. It demonstrates that data storytelling should encourage audiences to think beyond what the numbers directly show. One should be cautious in making overly determinative conclusions about the finding from the story telling; it is the author’s responsibility to identify other possible interpretations of the finding and potential gap of the methods used.\n- Visualization: The author examined posting times, retweet patterns, links, hashtags, word frequencies, and emotional characteristics. By connecting these findings, he developed a more comprehensive argument than he could have achieved through a single variable or visualization. This demonstrates how multiple visualizations can work together to support an overall narrative rather than simply presenting disconnected findings. After identifying a certain pattern from the reorganisation of the dataset or plotting the data down, it can be helpful to process the data using statistical techniques that enable the plot to present the pattern in the most effective way. For example, the author used log odds ration (extra research:statistical measure that compares the odds of an event occurring in one group versus another, using a logarithmic scale. A positive value means the event is more likely in the first group, a negative value means it is more likely in the second group, and zero means the odds are equal.) to present the difference in frequency of different word use between Android and iPhone tweets. This result in a graph with easily observable contrast between the word use habit between the two devices’ tweets.\n7.Reference Robinson, D. (2016, August 9). Text analysis of Trump’s tweets confirms he writes only the (angrier) Android half. Variance Explained. https://varianceexplained.org/r/trump-tweets/",
+    "crumbs": [
+      "Project Development",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>case-study.html</span>"
     ]
   }
 ]
