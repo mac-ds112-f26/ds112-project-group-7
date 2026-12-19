@@ -6,11 +6,12 @@ execute:
   warning: false
   message: false
 ---
+## Final Presentation Video
+The following video summarizes our research questions, visualizations, and main findings.
+{{< video "presentation video/Lionel & Hazel's presentation.mp4" >}}
 
 ## Motivation
-Social media has become an important part of people's daily lives, and Twitter is a mainway to observe online activity across different U.S. states at the same time,.
-We were interested in whether states with higher income levels also tend to have more Twitter activity per person. We also wanted to explore whether this relationship changes over time and differs across states with different population densities.
-This project is important because it helps us understand how economic conditions and online activity may be related. It also shows why we should consider differences between states rather than assuming the same relationship exists everywhere.
+Social media has become an important part of people's daily lives, and Twitter provides a way to observe online activity across different U.S. states.
 
 ## Research Questions
 1. How does the relationship between per capita personal income and tweets per capita across U.S. states vary from 2013 to 2023?
@@ -102,7 +103,7 @@ income_wide <- income_clean |>
   rename(state = GeoName)
 ```
 
-## VIZ 1+2/research question 1: How does the relationship between per capita personal income and tweets per capita (across U.S. states) vary from 2013 to 2023?
+## RQ1: How does the relationship between per capita personal income and tweets per capita (across U.S. states) vary from 2013 to 2023?
 
 ```{r}
 media_usage <- flourishing |>
@@ -224,7 +225,7 @@ usage_income_all |>
 *Data insight:*
 The scatterplots show a positive relationship between income and tweets per capita in most years from 2013 to 2023. However, the strength of this relationship changes over time. The trend lines are steeper in some years, such as 2014 and 2019, while they are much flatter in 2016, 2017, and 2023. One interesting pattern is that a few states have much higher Twitter activity than the others, which may influence the overall relationship. Most states are grouped close together, especially in later years.
 
-## VIZ 3,4 / research question 2 How does the relationship between income and tweets per capita vary across states with different population densities?
+## RQ2 How does the relationship between income and tweets per capita vary across states with different population densities?
 
 ```{r}
 state_area <- tibble(
@@ -390,7 +391,7 @@ density_average |>
 High-density states have the strongest positive average correlation (0.212), followed by low-density states (0.087). Medium-density states have a slightly negative average correlation (−0.044).One possible explanation is that high-density states have more urban areas, where income levels and Twitter activity may be influenced by similar factors. What is interesting is that the relationship does not become stronger as population density increases. Medium-density states actually have the weakest relationship, even compared to low-density states. One possible explanation is that states in the middle group may be more mixed in terms of urban and rural areas.
 
 
-## visualization 5/research question 3 How does the relationship between income and tweets per capita vary across states with different Income Growth rate? (high vs low)
+## RQ3 How does the relationship between income and tweets per capita vary across states with different Income Growth rate? (high vs low)
 
 ```{r}
 inc2013 <- usage_income_all |>
@@ -494,6 +495,4 @@ In future research, we could use more complete Twitter data to reduce the influe
 We could also include information such as age and education, to see whether differences in population composition help explain the results across density and income growth groups.
 Finally, we could use inflation-adjusted income data to make comparisons between 2013 and 2023 more accurate.
 
-## Final Presentation Video
-The following video summarizes our research questions, visualizations, and main findings.
-{{< video "presentation video/Lionel & Hazel's presentation.mp4" >}}
+

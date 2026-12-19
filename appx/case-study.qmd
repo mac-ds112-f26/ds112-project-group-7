@@ -1,3 +1,6 @@
+---
+title: "Case Study"
+---
 **Case Study: Text Analysis of Trump's Tweets**
 
 **Article Title: Text analysis of Trump's tweets confirms he writes only the (angrier) Android half**
